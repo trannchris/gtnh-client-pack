@@ -1,9 +1,12 @@
 # GTNH Client Extras
 
-A [packwiz](https://packwiz.infra.link/) pack of **custom** client-side files for **GT New Horizons 2.9.3**:
+A [packwiz](https://packwiz.infra.link/) pack of **custom** files for **GT New Horizons 2.9.3**:
 mods, resource packs and shaders that aren't part of GTNH itself. It's layered on top of a normal
 GTNH instance. Prism Launcher syncs it on every launch, and GitHub opens a PR when anything has an update.
 Files that GTNH ships are never replaced. Your config tweaks are applied as single-line overrides (see below).
+
+The [server repo](https://github.com/trannchris/gtnh-server-and-discord-manager) (private) uses this pack too, for
+Distant Horizons and the config tweaks.
 
 This repo only stores **links and checksums** to official downloads (Modrinth / GitHub),
 never the files themselves.
@@ -60,21 +63,76 @@ If GTNH renames or removes a key, it's reported as a `WARNING` and skipped.
 This is the **only copy**: the server downloads it from this repo on every start too. Sections marked `client` only apply on the PC.
 Needs Python 3 (`py` or `python`) on the PC.
 
-## Set up Prism Launcher (once per instance)
+## Set up Prism Launcher from scratch
 
-1. Put these two files in the instance's `.minecraft` folder:
+Use this for a brand-new PC or a fresh instance. Needs Prism Launcher, a Java 25 JDK (e.g. Temurin) and Python 3.
+
+1. **Create the GTNH instance.** Download the GTNH **client** for the same version as the server from
+   [gtnewhorizons.com](https://www.gtnewhorizons.com/downloads/) (the Java 17+ / MultiMC-Prism zip).
+   In Prism, go to **Add Instance → Import** and pick the zip.
+2. **Java and memory:** edit the instance → **Settings → Java**. Select the Java 25 install and set memory
+   (GTNH recommends 6–8 GB or more with shaders and Distant Horizons).
+3. **Add the sync files** to the instance's `.minecraft` folder (Prism: right-click the instance → **Folder**):
    - `packwiz-installer-bootstrap.jar` from
      [packwiz-installer-bootstrap releases](https://github.com/packwiz/packwiz-installer-bootstrap/releases)
-   - [`prelaunch.cmd`](prelaunch.cmd) from this repo
-2. Edit the instance, then go to **Settings → Custom commands** and tick the box. Set **Pre-launch command** to:
+   - [`prelaunch.cmd`](prelaunch.cmd) from this repo (use **Raw → Save as**)
+4. **Pre-launch command:** edit the instance → **Settings → Custom commands**, tick the box, and set **Pre-launch command** to:
 
    ```
    cmd /c prelaunch.cmd
    ```
 
-3. Launch. A small window downloads anything new or changed, the config overrides are applied, and then the game starts.
+5. **Launch.** A window downloads every file in this pack, your config tweaks are applied, and the game starts.
+   In-game, pick the shader (*Photon [OBS07-Chroma Patch]* or *Eclipse-Shader KuraEdit [OBS07-Chroma Patch]*) and enable
+   the resource packs you want. The pack only installs them; it doesn't choose which ones are active.
 
-## Updating
+## New GTNH version (new Prism instance)
+
+Upgrade the **server first** (see the server repo's README), then the client. Both must be on the same version.
+GTNH recommends a fresh instance instead of updating the old one in place:
+
+1. **Run the [checklist](#new-gtnh-version-checklist) below** and fix anything it flags in this repo first.
+2. Do steps 1–4 of [Set up Prism Launcher from scratch](#set-up-prism-launcher-from-scratch) with the new client zip.
+3. **Copy your personal files** from the old instance's `.minecraft` into the new one, where present:
+
+   | Copy | Why |
+   |:--|:--|
+   | `options.txt`, `optionsof.txt`, `optionsshaders.txt` | Keybinds, video settings, selected resource packs and shader |
+   | `servers.dat` | Saved server list |
+   | `journeymap/`, `visualprospecting/` | Maps, waypoints, found ore veins |
+   | `saves/`, `screenshots/` | Single-player worlds, screenshots |
+   | `packwiz.json` | Lets the sync know which files it already manages |
+
+   **Don't copy** `config/`, `mods/` or `serverutilities/`. The new version's configs must stay fresh, and your tweaks are
+   re-applied on top of them automatically. The resource packs and shaders from this pack are downloaded again.
+4. **Launch,** then check Prism's log (the **Minecraft log** tab) for lines starting with `[config-overrides] WARNING`.
+   Each one means GTNH renamed or removed a setting you tweak. Fix it in
+   [`gtnh-overrides/config-overrides.txt`](gtnh-overrides/config-overrides.txt), because the server uses the same file.
+5. Keep the old instance until the new one works, then delete it.
+
+## New GTNH version checklist
+
+Custom mods are built for specific GTNH versions, and mods that GTNH ships (Angelica, lwjgl3ify, GTNHLib, UniMixins)
+change with each release. Before upgrading, open GTNH's changelog for the new version, then check each row:
+
+| Entry | What to check | Where | If it's not compatible |
+|:--|:--|:--|:--|
+| **Already in GTNH?** | Whether the new GTNH version now includes any mod in this pack (e.g. Distant Horizons, PlanNH, Offscreen). Two copies of a mod crash the game | GTNH changelog / mod list | Delete its `.pw.toml` and its `github-sources.toml` section, then refresh |
+| **ChromaPatch** | Supports the new GTNH and Angelica version, and the Eclipse/Photon versions in this pack | [README](https://github.com/Summxx/ChromaPatch) and releases | Wait for a release; Photon and Eclipse won't look right without it |
+| **Photonics NH** (alpha) | Supports the new Angelica version | [releases](https://github.com/Summxx/PhotonicsNH/releases) | Pin the last working build (`pinned = true` in `github-sources.toml`) or remove it |
+| **Photon shader** | Stays **pinned to v1.4** because ChromaPatch only patches v1.4. Only change it when ChromaPatch's README names a newer Photon | [ChromaPatch README](https://github.com/Summxx/ChromaPatch#photonics-nh-alpha) | Leave it pinned |
+| **Eclipse shader** | Which Eclipse commit the current ChromaPatch release targets (`e89e6c6` for ChromaPatch 1.1.0) | ChromaPatch release notes | Pin `shaderpacks/eclipse.pw.toml` (`pinned = true`) to that commit |
+| **Distant Horizons** (also on the server) | Needs current lwjgl3ify, GTNHLib, UniMixins and Angelica. Check the newest release's notes | [releases](https://github.com/GTNewHorizons/DistantHorizons/releases) | Set `side = "client"` (server only) or remove it |
+| **MyCTMLib + Modernity** | `29x` builds are for GTNH 2.9.x. A new major version may need a new build line | [Modernity-GTNH releases](https://github.com/ModernityGTNH/Modernity-GTNH/releases) | Change the `29[0-9]` / `29x` patterns in `github-sources.toml`, then run `pack.py update` |
+| **Kura packs** | The source repo is for GTNH **2.9.X**. KuramA may start a new repo for the next version | [KuramA-777 on GitHub](https://github.com/KuramA-777?tab=repositories) | Point the four `kura-*` entries in `github-sources.toml` at the new repo |
+| **AE2 Dark Mode, BetterClick, Shadow UI, Quieter Chests** | Resource packs: a mismatch only looks wrong, it can't crash. Check textures in-game | Their release pages | Disable the pack in-game until it's updated |
+| **Better Foliage, Dynamic Surroundings, MAtmos (+ mat_zen), Sound Physics, MouseSideButtonFix** | Old 1.7.10 mods that rarely change. Make sure the game starts | Crash log | Remove the `.pw.toml` |
+| **Config tweaks** | `[config-overrides] WARNING` lines after the first launch (client) and start (server) | Prism log / `podman compose logs mc` | Rename or delete the line in `config-overrides.txt` |
+
+To remove an entry: delete its `.pw.toml` (and its section in `github-sources.toml`), then run `python tools/pack.py refresh`,
+commit and push. The next launch deletes the file from the instance.
+
+## Updating (weekly)
 
 - **Automatic:** every Monday the *Update pack* workflow checks Modrinth (1.7.10 versions only) and
   the GitHub releases listed in `github-sources.toml`. If anything is newer, it opens a PR. Merge it,
