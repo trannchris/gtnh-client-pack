@@ -134,6 +134,12 @@ commit and push. The next launch deletes the file from the instance.
 
 ## Updating (weekly)
 
+**The short version:** a PR shows up → read the list (and the [checklist](#new-gtnh-version-checklist) for Eclipse or Photonics NH) →
+close and reopen it so checks run → **Squash and merge** → launch Prism. The server picks up `side = "both"` changes on its
+next restart (`podman compose restart mc`). The full routine for both repos is in the server README's
+**My Workflow (cheat sheet)**.
+
+
 - **Automatic:** every Monday the *Update pack* workflow checks Modrinth (1.7.10 versions only) and
   the GitHub releases listed in `github-sources.toml`. If anything is newer, it opens a PR. Merge it,
   and the next launch installs it.
