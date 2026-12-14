@@ -27,6 +27,7 @@ asset = 'offscreen-[0-9.]+(-alpha)?\.jar'
 # take the highest 29x build in the newest Modernity release.
 ["mods/myctmlib.pw.toml"]
 repo = "ModernityGTNH/Modernity-GTNH"
+tag = 'weekly-29x-.*'   # GTNH 2.9 builds only (weekly-28x is for 2.8)
 asset = 'MyCTMLib-[0-9.]+-29[0-9]\.jar'
 
 # Photonics NH (alpha, only pre-releases so far): used by ChromaPatch's Photon/Eclipse patches
@@ -37,10 +38,12 @@ prerelease = true
 
 ["resourcepacks/modernity.pw.toml"]
 repo = "ModernityGTNH/Modernity-GTNH"
+tag = 'weekly-29x-.*'   # GTNH 2.9 builds only (weekly-28x is for 2.8)
 asset = 'Modernity-29x-[0-9a-f]+\.zip'
 
 ["resourcepacks/modernity-productive-bees.pw.toml"]
 repo = "ModernityGTNH/Modernity-GTNH"
+tag = 'weekly-29x-.*'   # GTNH 2.9 builds only (weekly-28x is for 2.8)
 asset = 'Modernity-GTNHAddon-Just-Productive-Bees\.zip'
 
 ["resourcepacks/quieter-chests.pw.toml"]
@@ -89,3 +92,8 @@ asset = 'BetterClick\.zip'
 ["resourcepacks/ae2-dark-mode.pw.toml"]
 repo = "Ranzuu/AE2-Dark-Mode"
 asset = 'AE2-Dark-Mode\.v\.[0-9.]+\.zip'
+
+# Modernity add-on; file names vary (Jtweaks.v1.34.3.zip, JtweaksV1.34.2.zip)
+["resourcepacks/jtweaks.pw.toml"]
+repo = "june-dev-username/JTweaks"
+asset = 'Jtweaks\.?[vV][0-9.]+\.zip'

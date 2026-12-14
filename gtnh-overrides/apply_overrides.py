@@ -25,10 +25,20 @@ Overrides file format:
     */serverutilities.homes.max = 10           # every rank ([player], [vip], [admin])
     player/serverutilities.homes.max = 3       # one rank
 
+    [options.txt] client                       # Minecraft options (key:value), also optionsnf.txt etc.
+    resourcePacks = ["Modernity-29x-*.zip", "AE2-Dark-Mode.v.*.zip"]   # bottom → top, wildcards allowed
+
+    [config/shaders.properties] client         # key=value files
+    shaderPack = Eclipse-Shader KuraEdit*.zip
+
+Pack names may use * and ?. They're matched against resourcepacks/ or shaderpacks/, so a pack keeps
+its place after an update renames its file. A pattern with no matching file is left out with a warning.
+
 Missing keys in .cfg files are reported and skipped. A renamed or removed key never gets
-written back by accident. Missing keys in ranks.txt are added, because that's how
-ServerUtilities permissions work. This script never fails, so it never blocks the server from starting.
+written back by accident. Missing keys in ranks.txt, options.txt and .properties files are added. This script never fails, so it never blocks the server from starting.
 """
+import fnmatch
+import json
 import os
 import re
 import sys
@@ -180,6 +190,73 @@ def apply_ranks(lines, overrides, rel):
     return changed
 
 
+# ── key:value (options.txt) and key=value (.properties) ──────────────────────
+PACK_FOLDERS = {"resourcePacks": "resourcepacks", "incompatibleResourcePacks": "resourcepacks",
+                "shaderPack": "shaderpacks"}
+
+
+def natural_key(name):
+    return [int(p) if p.isdigit() else p.lower() for p in re.split(r"(\d+)", name)]
+
+
+def resolve_pack(pattern, folder, rel, key):
+    """'AE2-Dark-Mode.v.*.zip' -> newest matching file name in folder (None if no match)."""
+    if not any(c in pattern for c in "*?"):
+        if not os.path.exists(os.path.join(folder, pattern)):
+            warn(f"{rel}: {key}: '{pattern}' isn't in {os.path.basename(folder)}/ (yet).")
+        return pattern
+    names = os.listdir(folder) if os.path.isdir(folder) else []
+    matches = sorted((n for n in names if fnmatch.fnmatchcase(n, pattern) and not n.endswith(".txt")), key=natural_key)
+    if not matches:
+        warn(f"{rel}: {key}: nothing in {os.path.basename(folder)}/ matches '{pattern}', left out.")
+        return None
+    return matches[-1]
+
+
+def apply_kv(lines, overrides, rel, sep, game_dir):
+    changed = 0
+    for cats, key, value, n in overrides:
+        folder = os.path.join(game_dir, PACK_FOLDERS[key]) if key in PACK_FOLDERS else None
+        if value.startswith("["):  # list of strings, written the way Minecraft does: ["a","b"]
+            try:
+                items = json.loads(value)
+            except ValueError:
+                warn(f"{rel}: {key}: write the list as [\"a\", \"b\"]. Skipped.")
+                continue
+            if folder:
+                items = [r for r in (resolve_pack(i, folder, rel, key) for i in items) if r]
+            value = json.dumps(items, separators=(",", ":"), ensure_ascii=False)
+        elif folder:
+            value = resolve_pack(value, folder, rel, key) or ""
+            if not value:
+                continue
+        eol = "\r\n" if lines and lines[0].endswith("\r\n") else "\n"
+        new = f"{key}{sep}{value}{eol}"
+        for i, line in enumerate(lines):
+            if line.split(sep, 1)[0] == key and not line.startswith("#"):
+                if lines[i].rstrip("\r\n") != new.rstrip("\r\n"):
+                    lines[i] = new
+                    changed += 1
+                break
+        else:
+            if lines and not lines[-1].endswith("\n"):
+                lines[-1] += eol
+            lines.append(new)
+            changed += 1
+    return changed
+
+
+def apply_file(lines, overrides, rel, game_dir):
+    name = os.path.basename(rel)
+    if name == "ranks.txt":
+        return apply_ranks(lines, overrides, rel)
+    if name.endswith(".properties"):
+        return apply_kv(lines, overrides, rel, "=", game_dir)
+    if name.endswith(".txt"):
+        return apply_kv(lines, overrides, rel, ":", game_dir)
+    return apply_cfg(lines, overrides, rel)
+
+
 # ── main ─────────────────────────────────────────────────────────────────────
 def main():
     args = [a for a in sys.argv[1:] if not a.startswith("--side")]
@@ -205,7 +282,7 @@ def main():
             continue
         with open(path, encoding="utf-8", newline="") as f:
             lines = f.read().splitlines(keepends=True)
-        changed = (apply_ranks if rel.endswith("ranks.txt") else apply_cfg)(lines, overrides, rel)
+        changed = apply_file(lines, overrides, rel, game_dir)
         if changed:
             with open(path, "w", encoding="utf-8", newline="") as f:
                 f.write("".join(lines))

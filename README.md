@@ -21,14 +21,15 @@ never the files themselves.
 | Mod | Sound Physics (mixin edition) | Modrinth | auto |
 | Mod | ChromaPatch | GitHub release `Summxx/ChromaPatch` | auto |
 | Mod | Photonics NH (alpha) | GitHub pre-release `Summxx/PhotonicsNH` | auto |
-| Mod | MyCTMLib (Modernity connected textures) | GitHub release `ModernityGTNH/Modernity-GTNH`, highest `29x` build | auto |
+| Mod | MyCTMLib (Modernity connected textures) | GitHub release `ModernityGTNH/Modernity-GTNH`, highest `29x` build from `weekly-29x` releases | auto |
 | Mod | Distant Horizons (GTNH, rple-biomes builds), **client + server** | GitHub release `GTNewHorizons/DistantHorizons` | auto |
 | Mod | MouseSideButtonFix | GitHub release `asdflj/MouseSideButtonFix` | auto |
 | Mod | PlanNH + Offscreen | GitHub releases `GTNewHorizons/PlanNH`, `GTNewHorizons/Offscreen` | auto |
-| Resource pack | Modernity GTNH 29x + Just Productive Bees addon | GitHub release `ModernityGTNH/Modernity-GTNH` | auto |
+| Resource pack | Modernity GTNH 29x + Just Productive Bees addon | GitHub release `ModernityGTNH/Modernity-GTNH`, `weekly-29x` releases only | auto |
 | Resource pack | Kura Neon, Neon Extras, Reflections, Better Coils | GitHub repo files `KuramA-777/GTNH-2.9.X-Shader-Edits-and-PBR-Packs` | auto |
 | Resource pack | Shadow UI (Modernity) | Modrinth | auto |
 | Resource pack | Quieter Chests (50%) | GitHub release `SkilledAlpaca/gtnh-quieter-chests` | auto |
+| Resource pack | JTweaks (Modernity add-on, sits above Modernity) | GitHub release `june-dev-username/JTweaks` | auto |
 | Resource pack | AE2 Dark Mode | GitHub release `Ranzuu/AE2-Dark-Mode` | auto |
 | Resource pack | BetterClick | GitHub release `DylanTaylor1/GTNH-ResourcePack` (`Stable`) | auto |
 | Resource pack | MAtmos 2020 Zen (`mat_zen`, `35-` builds) | GitHub release `makamys/MAtmos-2020-Zen` | auto |
@@ -63,6 +64,28 @@ If GTNH renames or removes a key, it's reported as a `WARNING` and skipped.
 This is the **only copy**: the server downloads it from this repo on every start too. Sections marked `client` only apply on the PC.
 Needs Python 3 (`py` or `python`) on the PC.
 
+## Resource pack order and shader
+
+The same file also keeps your **resource pack order** (`options.txt`) and **shader** (`config/shaders.properties`).
+They're set on every launch, so a new instance or a pack update never loses them:
+
+```
+[options.txt] client
+resourcePacks = ["BetterClick.zip", ..., "Modernity-29x-*.zip", "Jtweaks*.zip", ..., "KuraBetterCoilsGTNH-V*.zip"]
+
+[config/shaders.properties] client
+enableShaders = true
+shaderPack = Eclipse-Shader KuraEdit*.zip
+```
+
+- **Order is bottom → top:** the last entry is the top of the in-game list and wins conflicts.
+- **`*` matches version numbers,** so when an update renames a pack (`AE2-Dark-Mode.v.1.25.zip` → `v.1.26.zip`), it stays
+  enabled and in the same place. Minecraft alone would silently turn a renamed pack off.
+- **Changes made in-game last until the next launch.** To keep a new order or shader, edit these lines (or ask Claude to copy them
+  from your `options.txt`), then commit and push.
+- **To switch to Photon:** `shaderPack = Photon*OBS07*.zip`.
+- Other settings (keybinds, video, sounds) aren't touched. They stay in the instance; copy them to a new one (see below).
+
 ## Set up Prism Launcher from scratch
 
 Use this for a brand-new PC or a fresh instance. Needs Prism Launcher, a Java 25 JDK (e.g. Temurin) and Python 3.
@@ -83,8 +106,7 @@ Use this for a brand-new PC or a fresh instance. Needs Prism Launcher, a Java 25
    ```
 
 5. **Launch.** A window downloads every file in this pack, your config tweaks are applied, and the game starts.
-   In-game, pick the shader (*Photon [OBS07-Chroma Patch]* or *Eclipse-Shader KuraEdit [OBS07-Chroma Patch]*) and enable
-   the resource packs you want. The pack only installs them; it doesn't choose which ones are active.
+   Your resource pack order and shader are applied too (see [Resource pack order and shader](#resource-pack-order-and-shader)).
 
 ## New GTNH version (new Prism instance)
 
@@ -97,13 +119,15 @@ GTNH recommends a fresh instance instead of updating the old one in place:
 
    | Copy | Why |
    |:--|:--|
-   | `options.txt`, `optionsof.txt`, `optionsshaders.txt` | Keybinds, video settings, selected resource packs and shader |
+   | `options.txt`, `optionsnf.txt`, `knownkeys.txt` | Keybinds, video and sound settings (pack order and shader are re-applied anyway) |
+   | `shaderpacks/*.txt` | Your per-shader settings (e.g. `Eclipse-Shader KuraEdit [OBS07-Chroma Patch].zip.txt`) |
+   | `config/DistantHorizons.toml`, `config/angelica-options.json` | Distant Horizons and Angelica video settings |
    | `servers.dat` | Saved server list |
    | `journeymap/`, `visualprospecting/` | Maps, waypoints, found ore veins |
    | `saves/`, `screenshots/` | Single-player worlds, screenshots |
    | `packwiz.json` | Lets the sync know which files it already manages |
 
-   **Don't copy** `config/`, `mods/` or `serverutilities/`. The new version's configs must stay fresh, and your tweaks are
+   **Don't copy** the rest of `config/`, or `mods/` and `serverutilities/`. The new version's configs must stay fresh, and your tweaks are
    re-applied on top of them automatically. The resource packs and shaders from this pack are downloaded again.
 4. **Launch,** then check Prism's log (the **Minecraft log** tab) for lines starting with `[config-overrides] WARNING`.
    Each one means GTNH renamed or removed a setting you tweak. Fix it in

@@ -2,11 +2,11 @@ hash-format = "sha256"
 
 [[files]]
 file = "gtnh-overrides/apply_overrides.py"
-hash = "7c4347ba87a2daef86573822358663503100daef16efe89b4ac211bb3c69ba9a"
+hash = "a105b3b1feadd85f86a2c92efe0a037f91c3ca783a119cb7aa06ebe52c103d3e"
 
 [[files]]
 file = "gtnh-overrides/config-overrides.txt"
-hash = "6d2dd1f2b6aa6481d9d235d9c618ce28170e4e85ff74551bd468efa58b322950"
+hash = "8ed4fe27094627627c2d2571efc525220e1ea97ce3662a3dac04c8249a9443a7"
 
 [[files]]
 file = "mods/better-foliage.pw.toml"
@@ -40,7 +40,7 @@ metafile = true
 
 [[files]]
 file = "mods/myctmlib.pw.toml"
-hash = "96d549d6a0fe0baf7736563caf4468afebbd89ac3f56d3daac96f53d1a131990"
+hash = "19cf8d329c19e260ccdceecf2ae477fce50151e18f369f52fbce94d4cbb29dc2"
 metafile = true
 
 [[files]]
@@ -74,6 +74,11 @@ hash = "7984a255997ba3b4d726c309cac11b1578b71c2dad6d7c55300c8133b7b0f923"
 metafile = true
 
 [[files]]
+file = "resourcepacks/jtweaks.pw.toml"
+hash = "c74139b1ec53b2e67e86c6e5bb36377a4fbc37b7be5e65961c8bde8e39853059"
+metafile = true
+
+[[files]]
 file = "resourcepacks/kura-better-coils.pw.toml"
 hash = "6408bb2582bac7410209969bfe79d2c8ef00911dc8728e23acd9111bbd655ccd"
 metafile = true
@@ -100,12 +105,12 @@ metafile = true
 
 [[files]]
 file = "resourcepacks/modernity-productive-bees.pw.toml"
-hash = "16bf52a7fa4ed9835bc22686b81a1ce6667b525479c15f1e544b5549a3fd9262"
+hash = "5ba33bd23cd43d11f39d5b58c65fb4a4a29a18d46116a40dd8add40e13d46f60"
 metafile = true
 
 [[files]]
 file = "resourcepacks/modernity.pw.toml"
-hash = "f57fe32831ad3fd795f2bbe727429f93e3012c0c88ade2dc54570959efb755b2"
+hash = "bbfea3eac9a3c84ac3a73c4418a99656bfcd9e9746e96640d8acc462f5a88191"
 metafile = true
 
 [[files]]

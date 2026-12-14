@@ -1,8 +1,8 @@
 name = "MyCTMLib"
-filename = "MyCTMLib-1.5.0-292.jar"
+filename = "MyCTMLib-1.5.2-292.jar"
 side = "client"
 
 [download]
-url = "https://github.com/ModernityGTNH/Modernity-GTNH/releases/download/weekly-29x-2026-12-07/MyCTMLib-1.5.0-292.jar"
+url = "https://github.com/ModernityGTNH/Modernity-GTNH/releases/download/weekly-29x-2026-12-14/MyCTMLib-1.5.2-292.jar"
 hash-format = "sha256"
-hash = "ccba4f41b6382fe3042f9fd2d701674fcb886a209fc8b7eb833be76e39091e6b"
+hash = "b86db3e508cfb17c60b135da98ad77f50885f724778995e18b6c4cbfaf84232c"

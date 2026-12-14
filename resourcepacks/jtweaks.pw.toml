@@ -1,0 +1,8 @@
+name = "JTweaks (Modernity add-on)"
+filename = "Jtweaks.v1.34.3.zip"
+side = "client"
+
+[download]
+url = "https://github.com/june-dev-username/JTweaks/releases/download/v1.34.3/Jtweaks.v1.34.3.zip"
+hash-format = "sha256"
+hash = "5d6471922f39e35af6a1155ace4e35e79905e3dd065eadcecc470b951b4fa486"

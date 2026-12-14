@@ -81,3 +81,15 @@ commands/warp = true
 # Tweak: borderless (client window setting)
 [config/lwjgl3ify.cfg] client
 window/borderless = true
+
+# ── Your game settings (client) ───────────────────────────────────────────────
+# Resource pack order, bottom → top (the last one wins, like the top of the in-game list).
+# * matches version numbers, so a pack stays enabled and in place when an update renames its file.
+# Changing the order in-game lasts until the next launch: change it here to keep it.
+[options.txt] client
+resourcePacks = ["BetterClick.zip", "quieter-chests-*.zip", "mat_zen-35-*.zip", "Modernity-29x-*.zip", "Jtweaks*.zip", "Modernity-GTNHAddon-Just-Productive-Bees.zip", "AE2-Dark-Mode.v.*.zip", "Shadow.UI.v*-Modernity.version.zip", "KuraReflectionsGTNH-V*.zip", "KuraNeonGTNH-V*.zip", "KuraNeonExtrasGTNH-V*.zip", "KuraBetterCoilsGTNH-V*.zip"]
+
+# Shaders on, with ChromaPatch's patched Eclipse (or: Photon*OBS07*.zip)
+[config/shaders.properties] client
+enableShaders = true
+shaderPack = Eclipse-Shader KuraEdit*.zip
