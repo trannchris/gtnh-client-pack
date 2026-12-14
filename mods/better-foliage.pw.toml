@@ -1,0 +1,13 @@
+name = "Better Foliage Legacy Edition"
+filename = "BetterFoliage-LegacyEdition-2.0.1.jar"
+side = "client"
+
+[download]
+url = "https://cdn.modrinth.com/data/LTnjq8jP/versions/q1ZbtEOv/BetterFoliage-LegacyEdition-2.0.1.jar"
+hash-format = "sha512"
+hash = "f4fdced8526eb65f0ec7ed2d3ad7c514e6fa447028cfd131107ea9e3774704d2c4f57ed698c6a4b59b923293af20fe1413182a02a004bd1fa2fc76c07a2a11e3"
+
+[update]
+[update.modrinth]
+mod-id = "LTnjq8jP"
+version = "q1ZbtEOv"

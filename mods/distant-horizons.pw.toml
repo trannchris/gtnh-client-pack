@@ -1,0 +1,8 @@
+name = "Distant Horizons (GTNH rple-biomes)"
+filename = "DistantHorizons-upstream-preview8-rple-biomes.jar"
+side = "client"
+
+[download]
+url = "https://github.com/GTNewHorizons/DistantHorizons/releases/download/upstream-preview8-rple-biomes/DistantHorizons-upstream-preview8-rple-biomes.jar"
+hash-format = "sha256"
+hash = "afcba9cb1a0b54af327dd10f7b6d3eea7e4d0da391b100bcd25f8c95db3dab1a"

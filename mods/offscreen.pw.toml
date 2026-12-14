@@ -1,0 +1,8 @@
+name = "Offscreen"
+filename = "offscreen-0.0.5.jar"
+side = "client"
+
+[download]
+url = "https://github.com/GTNewHorizons/Offscreen/releases/download/0.0.5/offscreen-0.0.5.jar"
+hash-format = "sha256"
+hash = "38248e323796bc7f1d5ccecf2de7853ea490aeeab7d3473448ed07af1b78a252"

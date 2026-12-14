@@ -1,0 +1,13 @@
+name = "Sound Physics"
+filename = "soundphysics-1.1.1.jar"
+side = "client"
+
+[download]
+url = "https://cdn.modrinth.com/data/MNl5b29P/versions/6LwYE295/soundphysics-1.1.1.jar"
+hash-format = "sha512"
+hash = "cd6c5f2ebcecb6c0d2991c58726d6dfdccfa5ba7573a1b12097b7a41deea80e602fbfe4f167a6df546d73fdb9ad52ae4f08a2b463aeaa3e6a14e3014751c1574"
+
+[update]
+[update.modrinth]
+mod-id = "MNl5b29P"
+version = "6LwYE295"

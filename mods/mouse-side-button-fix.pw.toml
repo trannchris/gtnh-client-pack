@@ -1,0 +1,8 @@
+name = "MouseSideButtonFix"
+filename = "msbf-v1.0.jar"
+side = "client"
+
+[download]
+url = "https://github.com/asdflj/MouseSideButtonFix/releases/download/v1.0/msbf-v1.0.jar"
+hash-format = "sha256"
+hash = "6fba0f44106994c65e082d3683bf268722566bdf30ea6bba17a2d8db0c0a2d1e"

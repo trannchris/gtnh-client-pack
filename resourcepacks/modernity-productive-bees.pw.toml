@@ -1,0 +1,8 @@
+name = "Modernity addon: Just Productive Bees"
+filename = "Modernity-GTNHAddon-Just-Productive-Bees.zip"
+side = "client"
+
+[download]
+url = "https://github.com/ModernityGTNH/Modernity-GTNH/releases/download/weekly-29x-2026-12-07/Modernity-GTNHAddon-Just-Productive-Bees.zip"
+hash-format = "sha256"
+hash = "6481cdaace4de11fc79060d18045ffdd74d18d72c1faa140d2374df2ea7eb4c6"

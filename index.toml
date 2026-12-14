@@ -1,0 +1,112 @@
+hash-format = "sha256"
+
+[[files]]
+file = "config/GregTech/Pollution.cfg"
+hash = "2e3881d0a258816206b6c82fb99ea0e7ec5a312eada4f96f155d01f9f6e84da8"
+
+[[files]]
+file = "config/GregTech/WorldGeneration.cfg"
+hash = "34d971704d5b8d646c829a7e7f8445318afc2344b2b7094a3a33483b732431db"
+
+[[files]]
+file = "config/RandomThings.cfg"
+hash = "fd2ff831828b96e8fe1aaa954f55b3bfc7843a3d7b358387f0303ddc8315172c"
+
+[[files]]
+file = "config/forestry/common.cfg"
+hash = "091af018f0c9953b7b6c020631c20216bfe78bdd9f39151eb5b2b5397f1c8ebd"
+
+[[files]]
+file = "config/lootgames/games/game_of_light.cfg"
+hash = "12143e919ed6814ad64ed7d73407d71c761ceaf704cd06b417b6dda383e90267"
+
+[[files]]
+file = "config/lootgames/games/sudoku.cfg"
+hash = "e30e22fb07f7910677142ce3f0e46782b2200438130262f60b6d2bf382fa49f0"
+
+[[files]]
+file = "config/structurelib.cfg"
+hash = "f71f815c67c962233783764690eb056512f1ade2a11a271b0f6c384f7685bc51"
+
+[[files]]
+file = "mods/better-foliage.pw.toml"
+hash = "e5b8d5f149ca6352dfc3ab1dc2c6732295d15ec821609f371ccc785e5282de24"
+metafile = true
+
+[[files]]
+file = "mods/chromapatch.pw.toml"
+hash = "884b1c67a827a1cd820ae9ff23ce81a4c23a413a90df25934360887e5e20edc5"
+metafile = true
+
+[[files]]
+file = "mods/distant-horizons.pw.toml"
+hash = "6fa6b292fe0121d23c99b93ce655b717d7d5b0243913b9c278d83ac5f1abe87c"
+metafile = true
+
+[[files]]
+file = "mods/dynamic-surroundings.pw.toml"
+hash = "1097090a6660a4ff9c008b0c0e3acacdc8e3ee1c3af3258956c62aaa1d83dd94"
+metafile = true
+
+[[files]]
+file = "mods/matmos.pw.toml"
+hash = "0fb6b61fc1da098bcbaa891477e86b2a51628bea4e0845d75857e262fa5552b5"
+metafile = true
+
+[[files]]
+file = "mods/mouse-side-button-fix.pw.toml"
+hash = "ba7eaea1aadfaa2058f4d5aa212d9d1045226f08bd796177f42614cdf3a9bc41"
+metafile = true
+
+[[files]]
+file = "mods/myctmlib.pw.toml"
+hash = "d89b5102e30fcf1049fbd0fe4e7db8fcd15efb2f71630072ad933dcc5fe1f5a6"
+metafile = true
+
+[[files]]
+file = "mods/offscreen.pw.toml"
+hash = "cb775f288f7f073102883d3320feea0569bac22a6b4bd74970bb2a6d465fdac8"
+metafile = true
+
+[[files]]
+file = "mods/plannh.pw.toml"
+hash = "1f0c79f21de07ac40d7a8d194ce0b032853899e4f395d33657e8ad4491c4be53"
+metafile = true
+
+[[files]]
+file = "mods/sound-physics.pw.toml"
+hash = "6c6409ec8c0268a0a7a7924176db8da9a2e4bd8f1ca1b59259cb4e0d541538f1"
+metafile = true
+
+[[files]]
+file = "resourcepacks/modernity-productive-bees.pw.toml"
+hash = "16bf52a7fa4ed9835bc22686b81a1ce6667b525479c15f1e544b5549a3fd9262"
+metafile = true
+
+[[files]]
+file = "resourcepacks/modernity.pw.toml"
+hash = "f57fe32831ad3fd795f2bbe727429f93e3012c0c88ade2dc54570959efb755b2"
+metafile = true
+
+[[files]]
+file = "resourcepacks/quieter-chests.pw.toml"
+hash = "e28ab4906bd204231b62459a4955ac65ba9de2c15a16e276c318618cf18be9a1"
+metafile = true
+
+[[files]]
+file = "resourcepacks/shadow-ui.pw.toml"
+hash = "a8633c4db373e0dd0273ac4b3cff16ebbdc3c29feedc6664185aae59d3f93974"
+metafile = true
+
+[[files]]
+file = "serverutilities/server/ranks.txt"
+hash = "a979d5bbe31c68e66b89a802055750fb3f910f07c8d81ae8f0e11b0e73664cb8"
+
+[[files]]
+file = "serverutilities/serverutilities.cfg"
+hash = "091d314f504d1b7d43b9042abd0112e2bbced652d3d57c69323a3971c1edacb8"
+
+[[files]]
+file = "shaderpacks/complementary-reimagined.pw.toml"
+hash = "77138abb53ea02c97f6e680c10cb8e7565cf207d0f3411e6e5507d5e9eda91a3"
+metafile = true

@@ -1,0 +1,8 @@
+name = "PlanNH"
+filename = "plannh-0.3.6.jar"
+side = "client"
+
+[download]
+url = "https://github.com/GTNewHorizons/PlanNH/releases/download/0.3.6/plannh-0.3.6.jar"
+hash-format = "sha256"
+hash = "b272ba1e64ab9a8fdc096e8ef6a4a3fa5ea87532dc5f35151a01c8e86d23c6a9"

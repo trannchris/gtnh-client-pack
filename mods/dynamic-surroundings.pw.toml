@@ -1,0 +1,13 @@
+name = "Dynamic Surroundings"
+filename = "DynamicSurroundings-1.7.10-1.0.10.0.jar"
+side = "client"
+
+[download]
+url = "https://cdn.modrinth.com/data/FrB7qBrb/versions/qVKWS2TV/DynamicSurroundings-1.7.10-1.0.10.0.jar"
+hash-format = "sha512"
+hash = "2757bbba1f52ea2eeb7915436394292d7b749888106771e738d9cc86289f846e061f959835043e51918623392f690f2d2bf0afa66a9b1a3dd01a371ed723414a"
+
+[update]
+[update.modrinth]
+mod-id = "FrB7qBrb"
+version = "qVKWS2TV"

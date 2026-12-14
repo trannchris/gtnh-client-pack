@@ -1,0 +1,35 @@
+name: Update pack
+
+on:
+  schedule:
+    - cron: "0 15 * * 1" # Mondays 15:00 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check Modrinth and GitHub releases for updates
+        id: update
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 tools/pack.py update
+
+      - name: Open pull request
+        if: steps.update.outputs.changed == 'true'
+        uses: peter-evans/create-pull-request@v7
+        with:
+          branch: pack-updates
+          commit-message: "Update pack files"
+          title: "Update mods / resource packs / shaders"
+          body: |
+            ${{ steps.update.outputs.summary }}
+
+            Merging this updates everyone's game on the next launch (Prism runs packwiz-installer).
+            Check the changelogs for 1.7.10 / GTNH compatibility before merging.

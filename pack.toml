@@ -1,0 +1,13 @@
+name = "GTNH Client Extras"
+author = "trannchris"
+version = "1.0.0"
+pack-format = "packwiz:1.1.0"
+
+[index]
+file = "index.toml"
+hash-format = "sha256"
+hash = "ad4585aa7ec5aed7d79a541bfd323e5771b90ac7186e51be524c1f51860db032"
+
+[versions]
+minecraft = "1.7.10"
+forge = "10.13.4.1614"

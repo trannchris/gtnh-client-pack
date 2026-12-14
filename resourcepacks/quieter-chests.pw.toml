@@ -1,0 +1,8 @@
+name = "Quieter Chests (50%)"
+filename = "quieter-chests-0.5.zip"
+side = "client"
+
+[download]
+url = "https://github.com/SkilledAlpaca/gtnh-quieter-chests/releases/download/v1.1/quieter-chests-0.5.zip"
+hash-format = "sha256"
+hash = "943af4eac8fe5b59d30298e2cd690b5f3fb10badfea993754cd442a9bf40b206"

@@ -1,0 +1,81 @@
+// For more info visit https://github.com/GTNewHorizons/ServerUtilities
+
+[player]
+default_player_rank: true
+power: 1
+serverutilities.claims.max_chunks: 1000
+serverutilities.chunkloader.max_chunks: 1000
+serverutilities.homes.max: 10
+serverutilities.homes.warmup: 3s
+serverutilities.homes.cooldown: 1s
+serverutilities.homes.cross_dim: true
+serverutilities.back.warmup: 3s
+serverutilities.back.cooldown: 180s
+serverutilities.back.back: true
+serverutilities.back.home: true
+serverutilities.back.spawn: true
+serverutilities.back.tpa: true
+serverutilities.back.warp: true
+serverutilities.spawn.warmup: 3s
+serverutilities.spawn.cooldown: 1s
+serverutilities.spawn.cross_dim: true
+serverutilities.tpa.warmup: 3s
+serverutilities.tpa.cooldown: 1s
+serverutilities.tpa.cross_dim: true
+serverutilities.warps.warmup: 3s
+serverutilities.warps.cooldown: 1s
+serverutilities.warps.cross_dim: true
+
+[vip]
+power: 20
+serverutilities.chat.name_format: <&bVIP {name}&r>
+serverutilities.claims.max_chunks: 1000
+serverutilities.chunkloader.max_chunks: 1000
+serverutilities.homes.max: 10
+serverutilities.homes.warmup: 3s
+serverutilities.homes.cooldown: 1s
+serverutilities.homes.cross_dim: true
+serverutilities.back.warmup: 3s
+serverutilities.back.cooldown: 180s
+serverutilities.back.back: true
+serverutilities.back.home: true
+serverutilities.back.spawn: true
+serverutilities.back.tpa: true
+serverutilities.back.warp: true
+serverutilities.spawn.warmup: 3s
+serverutilities.spawn.cooldown: 1s
+serverutilities.spawn.cross_dim: true
+serverutilities.tpa.warmup: 3s
+serverutilities.tpa.cooldown: 1s
+serverutilities.tpa.cross_dim: true
+serverutilities.warps.warmup: 3s
+serverutilities.warps.cooldown: 1s
+serverutilities.warps.cross_dim: true
+
+[admin]
+default_op_rank: true
+power: 100
+serverutilities.chat.name_format: <&2{name}&r>
+serverutilities.claims.max_chunks: 1000
+serverutilities.chunkloader.max_chunks: 1000
+serverutilities.claims.bypass_limits: true
+serverutilities.homes.max: 10
+serverutilities.homes.warmup: 3s
+serverutilities.homes.cooldown: 1s
+serverutilities.homes.cross_dim: true
+serverutilities.back.warmup: 3s
+serverutilities.back.cooldown: 180s
+serverutilities.back.back: true
+serverutilities.back.home: true
+serverutilities.back.spawn: true
+serverutilities.back.tpa: true
+serverutilities.back.warp: true
+serverutilities.spawn.warmup: 3s
+serverutilities.spawn.cooldown: 1s
+serverutilities.spawn.cross_dim: true
+serverutilities.tpa.warmup: 3s
+serverutilities.tpa.cooldown: 1s
+serverutilities.tpa.cross_dim: true
+serverutilities.warps.warmup: 3s
+serverutilities.warps.cooldown: 1s
+serverutilities.warps.cross_dim: true

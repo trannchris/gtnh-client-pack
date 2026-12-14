@@ -1,0 +1,13 @@
+name = "MAtmos"
+filename = "matmos-1.7.10-36.0.1.jar"
+side = "client"
+
+[download]
+url = "https://cdn.modrinth.com/data/wPfV83mL/versions/uC0HAPwp/matmos-1.7.10-36.0.1.jar"
+hash-format = "sha512"
+hash = "da584faa8bea7214fdffdb039f41cf9f7690c49e4d63a4c1d155ac2e2721392ca347cc39175cef558b9b83c86ef1adb9909c3cce3075ef363649ebfbe677be0f"
+
+[update]
+[update.modrinth]
+mod-id = "wPfV83mL"
+version = "uC0HAPwp"

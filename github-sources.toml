@@ -1,0 +1,43 @@
+# Metafiles updated from GitHub releases by tools/pack.py update.
+# repo: owner/name   asset: regex for the release file   tag: optional regex for the release tag
+# pinned = true: never update automatically
+
+["mods/chromapatch.pw.toml"]
+repo = "Summxx/ChromaPatch"
+asset = 'chromapatch-[0-9.]+-forge1710-1\.7\.10\.jar'
+
+["mods/distant-horizons.pw.toml"]
+repo = "GTNewHorizons/DistantHorizons"
+tag = 'upstream-.*-rple-biomes'
+asset = 'DistantHorizons-upstream-.*-rple-biomes\.jar'
+
+["mods/mouse-side-button-fix.pw.toml"]
+repo = "asdflj/MouseSideButtonFix"
+asset = 'msbf-v[0-9.]+\.jar'
+
+["mods/plannh.pw.toml"]
+repo = "GTNewHorizons/PlanNH"
+asset = 'plannh-[0-9.]+\.jar'
+
+["mods/offscreen.pw.toml"]
+repo = "GTNewHorizons/Offscreen"
+asset = 'offscreen-[0-9.]+(-alpha)?\.jar'
+
+# Modernity's notes say to pick the MyCTMLib build for your GTNH version but don't
+# say which is which, so this stays on the version known to work with GTNH 2.9.3.
+["mods/myctmlib.pw.toml"]
+repo = "ModernityGTNH/Modernity-GTNH"
+asset = 'MyCTMLib-.*\.jar'
+pinned = true
+
+["resourcepacks/modernity.pw.toml"]
+repo = "ModernityGTNH/Modernity-GTNH"
+asset = 'Modernity-29x-[0-9a-f]+\.zip'
+
+["resourcepacks/modernity-productive-bees.pw.toml"]
+repo = "ModernityGTNH/Modernity-GTNH"
+asset = 'Modernity-GTNHAddon-Just-Productive-Bees\.zip'
+
+["resourcepacks/quieter-chests.pw.toml"]
+repo = "SkilledAlpaca/gtnh-quieter-chests"
+asset = 'quieter-chests-0\.5\.zip'
