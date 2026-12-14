@@ -6,7 +6,7 @@ hash = "7c4347ba87a2daef86573822358663503100daef16efe89b4ac211bb3c69ba9a"
 
 [[files]]
 file = "gtnh-overrides/config-overrides.txt"
-hash = "e5b9a03a4f8ceb3ce0fab4e5f785818ca16f04e53f4a04c3752503ca51e589dc"
+hash = "6d2dd1f2b6aa6481d9d235d9c618ce28170e4e85ff74551bd468efa58b322950"
 
 [[files]]
 file = "mods/better-foliage.pw.toml"
@@ -20,7 +20,7 @@ metafile = true
 
 [[files]]
 file = "mods/distant-horizons.pw.toml"
-hash = "6fa6b292fe0121d23c99b93ce655b717d7d5b0243913b9c278d83ac5f1abe87c"
+hash = "4d829eb6c899e4846ad103e8b72b7990e09c858dfa043e1c8fbecea774a58ad9"
 metafile = true
 
 [[files]]
@@ -64,6 +64,16 @@ hash = "6c6409ec8c0268a0a7a7924176db8da9a2e4bd8f1ca1b59259cb4e0d541538f1"
 metafile = true
 
 [[files]]
+file = "resourcepacks/ae2-dark-mode.pw.toml"
+hash = "848b9f2a71e76c36823b84e9e73c187c9fa4e827c9666356b0acf8dd8c6277ef"
+metafile = true
+
+[[files]]
+file = "resourcepacks/betterclick.pw.toml"
+hash = "7984a255997ba3b4d726c309cac11b1578b71c2dad6d7c55300c8133b7b0f923"
+metafile = true
+
+[[files]]
 file = "resourcepacks/kura-better-coils.pw.toml"
 hash = "6408bb2582bac7410209969bfe79d2c8ef00911dc8728e23acd9111bbd655ccd"
 metafile = true
@@ -81,6 +91,11 @@ metafile = true
 [[files]]
 file = "resourcepacks/kura-reflections.pw.toml"
 hash = "fb92d987a0965abf102ed1be9153b99a7bc1ecc4314e8f0ac52671ff6d65ba55"
+metafile = true
+
+[[files]]
+file = "resourcepacks/mat-zen.pw.toml"
+hash = "678727628b6729301b8c6f7a8cf6c289322cf066a053ae4c6d470ac5d121821f"
 metafile = true
 
 [[files]]

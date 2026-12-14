@@ -1,10 +1,10 @@
 # Config tweaks: only the lines changed from GTNH's defaults.
 #
 # Applied on top of whatever config files the current GTNH version ships:
-#   server: every start (PRE_START_SCRIPT, after GTNH install/upgrade, before launch)
-#   client: every Prism launch (gtnh-prelaunch.cmd in the client pack)
+#   server: every start (the server downloads this file via PACKWIZ_URL, then PRE_START_SCRIPT applies it)
+#   client: every Prism launch (prelaunch.cmd)
 # Everything not listed here stays as GTNH ships it. Format: see tools/apply_overrides.py.
-# Keep this file identical in both repos (gtnh-server-and-discord-manager and gtnh-client-pack).
+# This is the only copy: the server and the client both read it from this repo.
 #
 # Source: GTNH Tweaks (gtnh-tweaks.ctry.dev), selections in gtnh-tweaks.txt
 

@@ -1,0 +1,8 @@
+name = "AE2 Dark Mode"
+filename = "AE2-Dark-Mode.v.1.25.zip"
+side = "client"
+
+[download]
+url = "https://github.com/Ranzuu/AE2-Dark-Mode/releases/download/v.1.25/AE2-Dark-Mode.v.1.25.zip"
+hash-format = "sha256"
+hash = "2580d79fcb851cdfb114ed1d1c07e31b578ad4ea2c67e214210c2dd7460fead1"

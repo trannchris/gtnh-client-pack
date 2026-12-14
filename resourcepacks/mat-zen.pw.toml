@@ -1,0 +1,8 @@
+name = "MAtmos 2020 Zen (sound pack)"
+filename = "mat_zen-35-1.2.2.zip"
+side = "client"
+
+[download]
+url = "https://github.com/makamys/MAtmos-2020-Zen/releases/download/35-v1.2.2/mat_zen-35-1.2.2.zip"
+hash-format = "sha256"
+hash = "1c8502165b13098664587cb8b1a550dfa7290518c11a9a4f197c03b73e3e1596"

@@ -1,0 +1,8 @@
+name = "BetterClick (GTNH-ResourcePack)"
+filename = "BetterClick.zip"
+side = "client"
+
+[download]
+url = "https://github.com/DylanTaylor1/GTNH-ResourcePack/releases/download/Stable/BetterClick.zip"
+hash-format = "sha256"
+hash = "75598c56e46069b6d83d8560b4db41eb3d1a4676f149b7fb0e8228b3e5c09b70"

@@ -19,13 +19,16 @@ never the files themselves.
 | Mod | ChromaPatch | GitHub release `Summxx/ChromaPatch` | auto |
 | Mod | Photonics NH (alpha) | GitHub pre-release `Summxx/PhotonicsNH` | auto |
 | Mod | MyCTMLib (Modernity connected textures) | GitHub release `ModernityGTNH/Modernity-GTNH`, highest `29x` build | auto |
-| Mod | Distant Horizons (GTNH, rple-biomes builds) | GitHub release `GTNewHorizons/DistantHorizons` | auto |
+| Mod | Distant Horizons (GTNH, rple-biomes builds), **client + server** | GitHub release `GTNewHorizons/DistantHorizons` | auto |
 | Mod | MouseSideButtonFix | GitHub release `asdflj/MouseSideButtonFix` | auto |
 | Mod | PlanNH + Offscreen | GitHub releases `GTNewHorizons/PlanNH`, `GTNewHorizons/Offscreen` | auto |
 | Resource pack | Modernity GTNH 29x + Just Productive Bees addon | GitHub release `ModernityGTNH/Modernity-GTNH` | auto |
 | Resource pack | Kura Neon, Neon Extras, Reflections, Better Coils | GitHub repo files `KuramA-777/GTNH-2.9.X-Shader-Edits-and-PBR-Packs` | auto |
 | Resource pack | Shadow UI (Modernity) | Modrinth | auto |
 | Resource pack | Quieter Chests (50%) | GitHub release `SkilledAlpaca/gtnh-quieter-chests` | auto |
+| Resource pack | AE2 Dark Mode | GitHub release `Ranzuu/AE2-Dark-Mode` | auto |
+| Resource pack | BetterClick | GitHub release `DylanTaylor1/GTNH-ResourcePack` (`Stable`) | auto |
+| Resource pack | MAtmos 2020 Zen (`mat_zen`, `35-` builds) | GitHub release `makamys/MAtmos-2020-Zen` | auto |
 | Shader | Photon v1.4 (patched by ChromaPatch into *Photon [OBS07-Chroma Patch]*) | Modrinth | **pinned**: ChromaPatch only patches v1.4 |
 | Shader | Eclipse (patched by ChromaPatch into *Eclipse-Shader KuraEdit [OBS07-Chroma Patch]*) | GitHub `Merlin1809/Eclipse-Shader`, `Unstable` branch | auto |
 
@@ -39,7 +42,12 @@ shader packs into `shaderpacks/` at startup.
 
 **Not managed:**
 - **Part of GTNH 2.9.3:** TaskNH, JourneyMap, Angelica, and GTNH's own resource packs.
-- **No official source found yet:** AE2 Dark Mode, BetterClick and mat_zen. They stay in the instance as they are.
+
+## Server mods
+
+The server installs this pack with `-s server`, so it only gets files marked `side = "both"` (currently
+**Distant Horizons**, which needs to be on the server to send LODs to clients). Everything else is `side = "client"`.
+To put another mod on both sides, change its `side` to `"both"`.
 
 ## Config tweaks
 
@@ -49,7 +57,7 @@ shader packs into `shaderpacks/` at startup.
 your GTNH version ships it, so a GTNH update never undoes a tweak and a tweak never undoes a GTNH change.
 If GTNH renames or removes a key, it's reported as a `WARNING` and skipped.
 
-The server repo has an identical copy of this file. Keep the two the same. Sections marked `client` only apply here.
+This is the **only copy**: the server downloads it from this repo on every start too. Sections marked `client` only apply on the PC.
 Needs Python 3 (`py` or `python`) on the PC.
 
 ## Set up Prism Launcher (once per instance)

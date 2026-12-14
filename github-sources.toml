@@ -74,3 +74,18 @@ path = 'KuraReflectionsGTNH-V[0-9.]+\.zip'
 type = "branch"
 repo = "Merlin1809/Eclipse-Shader"
 branch = "Unstable"
+
+["resourcepacks/mat-zen.pw.toml"]
+repo = "makamys/MAtmos-2020-Zen"
+tag = '35-v.*'
+asset = 'mat_zen-35-[0-9.]+\.zip'
+
+# "Stable" is a moving release: re-uploads of BetterClick.zip are picked up by their sha256
+["resourcepacks/betterclick.pw.toml"]
+repo = "DylanTaylor1/GTNH-ResourcePack"
+tag = 'Stable'
+asset = 'BetterClick\.zip'
+
+["resourcepacks/ae2-dark-mode.pw.toml"]
+repo = "Ranzuu/AE2-Dark-Mode"
+asset = 'AE2-Dark-Mode\.v\.[0-9.]+\.zip'
