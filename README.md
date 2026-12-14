@@ -156,6 +156,14 @@ change with each release. Before upgrading, open GTNH's changelog for the new ve
 To remove an entry: delete its `.pw.toml` (and its section in `github-sources.toml`), then run `python tools/pack.py refresh`,
 commit and push. The next launch deletes the file from the instance.
 
+## Troubleshooting
+
+- **`SocketTimeoutException: timeout` or `Failed to download ...: timeout` in the pre-launch window:** a download server
+  (usually GitHub releases or Modrinth) was slow. Nothing is broken: launch again. Files that already downloaded aren't fetched
+  again, and anything that failed keeps its previous version until the next launch.
+- **`[config-overrides] WARNING ... nothing matches 'X*.zip', left out`:** that pack isn't downloaded yet (see above),
+  or its file name changed so much that the pattern no longer fits. Fix the pattern in `config-overrides.txt`.
+
 ## Updating (weekly)
 
 **The short version:** a PR shows up → read the list (and the [checklist](#new-gtnh-version-checklist) for Eclipse or Photonics NH) →
