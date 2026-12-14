@@ -1,0 +1,8 @@
+name = "Photonics NH (alpha)"
+filename = "photonicsgtnh-0.1.0.jar"
+side = "client"
+
+[download]
+url = "https://github.com/Summxx/PhotonicsNH/releases/download/v0.1.0/photonicsgtnh-0.1.0.jar"
+hash-format = "sha256"
+hash = "90808f80044dbac5402f6fb785fc1369b00cbb88718283c6a2bcf8653059b4f1"

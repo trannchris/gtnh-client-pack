@@ -23,12 +23,17 @@ asset = 'plannh-[0-9.]+\.jar'
 repo = "GTNewHorizons/Offscreen"
 asset = 'offscreen-[0-9.]+(-alpha)?\.jar'
 
-# Modernity's notes say to pick the MyCTMLib build for your GTNH version but don't
-# say which is which, so this stays on the version known to work with GTNH 2.9.3.
+# MyCTMLib builds for Modernity's 29x packs are numbered 29x (290, 291, 292...):
+# take the highest 29x build in the newest Modernity release.
 ["mods/myctmlib.pw.toml"]
 repo = "ModernityGTNH/Modernity-GTNH"
-asset = 'MyCTMLib-.*\.jar'
-pinned = true
+asset = 'MyCTMLib-[0-9.]+-29[0-9]\.jar'
+
+# Photonics NH (alpha, only pre-releases so far): used by ChromaPatch's Photon/Eclipse patches
+["mods/photonics-nh.pw.toml"]
+repo = "Summxx/PhotonicsNH"
+asset = 'photonicsgtnh-[0-9.]+\.jar'
+prerelease = true
 
 ["resourcepacks/modernity.pw.toml"]
 repo = "ModernityGTNH/Modernity-GTNH"
@@ -41,3 +46,31 @@ asset = 'Modernity-GTNHAddon-Just-Productive-Bees\.zip'
 ["resourcepacks/quieter-chests.pw.toml"]
 repo = "SkilledAlpaca/gtnh-quieter-chests"
 asset = 'quieter-chests-0\.5\.zip'
+
+# KuramA's PBR / neon packs are committed straight to the repo (no releases)
+["resourcepacks/kura-better-coils.pw.toml"]
+type = "file"
+repo = "KuramA-777/GTNH-2.9.X-Shader-Edits-and-PBR-Packs"
+path = 'KuraBetterCoilsGTNH-V[0-9.]+\.zip'
+
+["resourcepacks/kura-neon.pw.toml"]
+type = "file"
+repo = "KuramA-777/GTNH-2.9.X-Shader-Edits-and-PBR-Packs"
+path = 'KuraNeonGTNH-V[0-9.]+\.zip'
+
+["resourcepacks/kura-neon-extras.pw.toml"]
+type = "file"
+repo = "KuramA-777/GTNH-2.9.X-Shader-Edits-and-PBR-Packs"
+path = 'KuraNeonExtrasGTNH-V[0-9.]+\.zip'
+
+["resourcepacks/kura-reflections.pw.toml"]
+type = "file"
+repo = "KuramA-777/GTNH-2.9.X-Shader-Edits-and-PBR-Packs"
+path = 'KuraReflectionsGTNH-V[0-9.]+\.zip'
+
+# Eclipse: GitHub "Download ZIP" of the Unstable branch. ChromaPatch patches it at startup;
+# a new commit may need a newer ChromaPatch (check the PR against ChromaPatch's notes).
+["shaderpacks/eclipse.pw.toml"]
+type = "branch"
+repo = "Merlin1809/Eclipse-Shader"
+branch = "Unstable"

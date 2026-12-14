@@ -66,6 +66,7 @@ def write_metafile(path, name, filename, side, url, hash_format, hash_, update=N
         for provider, fields in update.items():
             lines.append(f"[update.{provider}]")
             lines += [f"{k} = {q(v)}" for k, v in fields.items()]
+    os.makedirs(os.path.dirname(path), exist_ok=True)
     with open(path, "w", encoding="utf-8", newline="\n") as f:
         f.write("\n".join(lines) + "\n")
 
@@ -145,39 +146,83 @@ def update_modrinth(path, meta, changes):
     changes.append(f"{meta['name']}: {meta['filename']} -> {f['filename']} (Modrinth)")
 
 
-# ── update: GitHub releases ──────────────────────────────────────────────────
-def update_github(rel, src, changes):
-    path = os.path.join(ROOT, rel)
-    meta = load_toml(path)
-    if src.get("pinned"):
-        return
+# ── update: GitHub ───────────────────────────────────────────────────────────
+def version_key(name):
+    """Natural sort: 'MyCTMLib-1.5.0-292.jar' > 'MyCTMLib-1.4.9-291.jar'."""
+    return [int(p) if p.isdigit() else p for p in re.split(r"(\d+)", name)]
+
+
+def sha256_url(url):
+    h = hashlib.sha256()
+    with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=300) as r:
+        for chunk in iter(lambda: r.read(1 << 20), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def latest_release_asset(src):
+    """type = "release" (default): newest release, best-versioned matching asset."""
     tag_re = re.compile(src.get("tag", ".*"))
     asset_re = re.compile(src["asset"])
     releases = http_json(f"https://api.github.com/repos/{src['repo']}/releases?per_page=30", github_headers())
     candidates = []
     for r in releases:
-        if r["draft"] or r["prerelease"] or not tag_re.fullmatch(r["tag_name"]):
+        if r["draft"] or (r["prerelease"] and not src.get("prerelease")) or not tag_re.fullmatch(r["tag_name"]):
             continue
         assets = [a for a in r["assets"] if asset_re.fullmatch(a["name"])]
         if assets:
-            candidates.append((r["published_at"], r, assets[0]))
+            candidates.append((r["published_at"], r, max(assets, key=lambda a: version_key(a["name"]))))
     if not candidates:
-        print(f"warning: no matching release for {rel} in {src['repo']}")
-        return
+        return None
     _, release, asset = max(candidates, key=lambda c: c[0])
-    digest = (asset.get("digest") or "").removeprefix("sha256:")
-    if not digest:  # older releases have no digest: hash the download ourselves
-        h = hashlib.sha256()
-        with urllib.request.urlopen(urllib.request.Request(asset["browser_download_url"], headers=UA), timeout=300) as r:
-            for chunk in iter(lambda: r.read(1 << 20), b""):
-                h.update(chunk)
-        digest = h.hexdigest()
+    digest = (asset.get("digest") or "").removeprefix("sha256:") or sha256_url(asset["browser_download_url"])
+    return asset["name"], asset["browser_download_url"], digest, release["tag_name"]
+
+
+def latest_repo_file(src):
+    """type = "file": a file committed to the repo (newest version matching `path`)."""
+    repo, gh = src["repo"], github_headers()
+    commit = http_json(f"https://api.github.com/repos/{repo}/commits/HEAD", gh)["sha"]
+    folder = src.get("folder", "")
+    entries = http_json(f"https://api.github.com/repos/{repo}/contents/{folder}?ref={commit}", gh)
+    path_re = re.compile(src["path"])
+    files = [e for e in entries if e["type"] == "file" and path_re.fullmatch(e["name"])]
+    if not files:
+        return None
+    best = max(files, key=lambda e: version_key(e["name"]))
+    url = f"https://raw.githubusercontent.com/{repo}/{commit}/{urllib.parse.quote(best['path'])}"
+    return best["name"], url, sha256_url(url), commit[:7]
+
+
+def latest_branch_archive(src):
+    """type = "branch": a ZIP of the branch's newest commit (GitHub "Download ZIP")."""
+    repo = src["repo"]
+    commit = http_json(f"https://api.github.com/repos/{repo}/commits/{src['branch']}", github_headers())["sha"]
+    url = f"https://github.com/{repo}/archive/{commit}.zip"
+    return None, url, sha256_url(url), commit[:7]
+
+
+def update_github(rel, src, changes):
+    path = os.path.join(ROOT, rel)
+    meta = load_toml(path)
+    if src.get("pinned"):
+        return
+    kind = src.get("type", "release")
+    if kind == "branch" and src["branch"] and meta["download"]["url"].split("/")[-1].removesuffix(".zip") == \
+            http_json(f"https://api.github.com/repos/{src['repo']}/commits/{src['branch']}", github_headers())["sha"]:
+        return  # already on the branch's newest commit; skip the large download
+    found = {"release": latest_release_asset, "file": latest_repo_file, "branch": latest_branch_archive}[kind](src)
+    if not found:
+        print(f"warning: nothing matching for {rel} in {src['repo']}")
+        return
+    filename, url, digest, version = found
+    filename = filename or meta["filename"]  # branch ZIPs keep their configured file name
     # Same bytes (e.g. an addon re-uploaded unchanged each week): nothing to do
     if meta["download"].get("hash-format") == "sha256" and meta["download"]["hash"] == digest:
         return
-    write_metafile(path, meta["name"], asset["name"], meta.get("side", "both"),
-                   asset["browser_download_url"], "sha256", digest)
-    changes.append(f"{meta['name']}: {meta['filename']} -> {asset['name']} ({src['repo']} {release['tag_name']})")
+    write_metafile(path, meta["name"], filename, meta.get("side", "both"), url, "sha256", digest)
+    old = meta["filename"] if filename != meta["filename"] else f"{meta['filename']} (new build)"
+    changes.append(f"{meta['name']}: {old} -> {filename} ({src['repo']} {version})")
 
 
 def update():

@@ -1,0 +1,8 @@
+name = "Kura Reflections GTNH"
+filename = "KuraReflectionsGTNH-V1.4.0.zip"
+side = "client"
+
+[download]
+url = "https://raw.githubusercontent.com/KuramA-777/GTNH-2.9.X-Shader-Edits-and-PBR-Packs/61984f5947fb4c5b735bd588d5ea44da1eb326da/KuraReflectionsGTNH-V1.4.0.zip"
+hash-format = "sha256"
+hash = "1a88bb49d953e7dbab4f945a74b2f3b003be95f2d38e096dd7499290381741c2"

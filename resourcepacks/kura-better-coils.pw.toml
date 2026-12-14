@@ -1,0 +1,8 @@
+name = "Kura Better Coils GTNH"
+filename = "KuraBetterCoilsGTNH-V1.4.zip"
+side = "client"
+
+[download]
+url = "https://raw.githubusercontent.com/KuramA-777/GTNH-2.9.X-Shader-Edits-and-PBR-Packs/61984f5947fb4c5b735bd588d5ea44da1eb326da/KuraBetterCoilsGTNH-V1.4.zip"
+hash-format = "sha256"
+hash = "e37caf48897a9cff4a90ef0c521220886142d1db0e2961999ec59a12e3083f12"

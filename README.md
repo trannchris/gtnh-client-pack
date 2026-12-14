@@ -1,10 +1,11 @@
 # GTNH Client Extras
 
-A [packwiz](https://packwiz.infra.link/) pack of client-side extras for **GT New Horizons 2.9.3**:
-mods, resource packs, a shader, and the gameplay configs used by my server. It's layered on top of
-a normal GTNH instance. Prism Launcher syncs it on every launch, and GitHub opens a PR when anything has an update.
+A [packwiz](https://packwiz.infra.link/) pack of **custom** client-side files for **GT New Horizons 2.9.3**:
+mods, resource packs and shaders that aren't part of GTNH itself. It's layered on top of a normal
+GTNH instance. Prism Launcher syncs it on every launch, and GitHub opens a PR when anything has an update.
+Files that GTNH ships, and your configs, are never touched.
 
-This repo only stores **links and checksums** to official downloads (Modrinth / GitHub releases),
+This repo only stores **links and checksums** to official downloads (Modrinth / GitHub),
 never the files themselves.
 
 ## What's in it
@@ -15,26 +16,31 @@ never the files themselves.
 | Mod | Dynamic Surroundings (unofficial 1.7.10) | Modrinth | auto |
 | Mod | MAtmos | Modrinth | auto |
 | Mod | Sound Physics (mixin edition) | Modrinth | auto |
-| Mod | ChromaPatch | GitHub `Summxx/ChromaPatch` | auto |
-| Mod | Distant Horizons (GTNH, rple-biomes builds) | GitHub `GTNewHorizons/DistantHorizons` | auto |
-| Mod | MouseSideButtonFix | GitHub `asdflj/MouseSideButtonFix` | auto |
-| Mod | PlanNH + Offscreen | GitHub `GTNewHorizons/PlanNH`, `GTNewHorizons/Offscreen` | auto |
-| Mod | MyCTMLib (for Modernity connected textures) | GitHub `ModernityGTNH/Modernity-GTNH` | **pinned** |
-| Resource pack | Modernity GTNH + Just Productive Bees addon | GitHub `ModernityGTNH/Modernity-GTNH` | auto |
+| Mod | ChromaPatch | GitHub release `Summxx/ChromaPatch` | auto |
+| Mod | Photonics NH (alpha) | GitHub pre-release `Summxx/PhotonicsNH` | auto |
+| Mod | MyCTMLib (Modernity connected textures) | GitHub release `ModernityGTNH/Modernity-GTNH`, highest `29x` build | auto |
+| Mod | Distant Horizons (GTNH, rple-biomes builds) | GitHub release `GTNewHorizons/DistantHorizons` | auto |
+| Mod | MouseSideButtonFix | GitHub release `asdflj/MouseSideButtonFix` | auto |
+| Mod | PlanNH + Offscreen | GitHub releases `GTNewHorizons/PlanNH`, `GTNewHorizons/Offscreen` | auto |
+| Resource pack | Modernity GTNH 29x + Just Productive Bees addon | GitHub release `ModernityGTNH/Modernity-GTNH` | auto |
+| Resource pack | Kura Neon, Neon Extras, Reflections, Better Coils | GitHub repo files `KuramA-777/GTNH-2.9.X-Shader-Edits-and-PBR-Packs` | auto |
 | Resource pack | Shadow UI (Modernity) | Modrinth | auto |
-| Resource pack | Quieter Chests (50%) | GitHub `SkilledAlpaca/gtnh-quieter-chests` | auto |
-| Shader | Complementary Reimagined | Modrinth | auto |
-| Configs | `config/…`, `serverutilities/…` (GTNH Tweaks settings) | this repo | — |
+| Resource pack | Quieter Chests (50%) | GitHub release `SkilledAlpaca/gtnh-quieter-chests` | auto |
+| Shader | Photon v1.4 (patched by ChromaPatch into *Photon [OBS07-Chroma Patch]*) | Modrinth | **pinned**: ChromaPatch only patches v1.4 |
+| Shader | Eclipse (patched by ChromaPatch into *Eclipse-Shader KuraEdit [OBS07-Chroma Patch]*) | GitHub `Merlin1809/Eclipse-Shader`, `Unstable` branch | auto |
 
-**Not included, on purpose:**
-- **TaskNH and JourneyMap** already ship with GTNH. TaskNH must match the server's version, and a
-  second JourneyMap jar would conflict.
-- **Files with no official download:** AE2 Dark Mode, BetterClick, the Kura packs, mat_zen and Eclipse-Shader.
-  Keep those in the instance by hand. The pack never touches files it doesn't manage.
-- **MyCTMLib is pinned.** Modernity ships a different jar for each GTNH version without saying which is which,
-  so it stays on 1.4.4, which works with 2.9.3.
+The Photon NH setup follows [ChromaPatch's instructions](https://github.com/Summxx/ChromaPatch#photonics-nh-alpha):
+ChromaPatch, Photonics NH, the official `photon_v1.4.zip`, Eclipse and KuramA's packs. ChromaPatch writes the patched
+shader packs into `shaderpacks/` at startup.
 
-The configs are the same files as the server's `server-config/` folder (private repo). When you change one, change both.
+**Before merging an update PR:**
+- An **Eclipse** update may need a newer ChromaPatch. ChromaPatch 1.1.0 targets commit `e89e6c6`.
+- **Photonics NH** is an alpha.
+
+**Not managed:**
+- **Part of GTNH 2.9.3:** TaskNH, JourneyMap, Angelica, and GTNH's own resource packs.
+- **Configs:** the server keeps its gameplay configs in its own repo.
+- **No official source found yet:** AE2 Dark Mode, BetterClick and mat_zen. They stay in the instance as they are.
 
 ## Set up Prism Launcher (once per instance)
 

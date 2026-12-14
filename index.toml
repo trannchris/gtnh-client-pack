@@ -1,34 +1,6 @@
 hash-format = "sha256"
 
 [[files]]
-file = "config/GregTech/Pollution.cfg"
-hash = "2e3881d0a258816206b6c82fb99ea0e7ec5a312eada4f96f155d01f9f6e84da8"
-
-[[files]]
-file = "config/GregTech/WorldGeneration.cfg"
-hash = "34d971704d5b8d646c829a7e7f8445318afc2344b2b7094a3a33483b732431db"
-
-[[files]]
-file = "config/RandomThings.cfg"
-hash = "fd2ff831828b96e8fe1aaa954f55b3bfc7843a3d7b358387f0303ddc8315172c"
-
-[[files]]
-file = "config/forestry/common.cfg"
-hash = "091af018f0c9953b7b6c020631c20216bfe78bdd9f39151eb5b2b5397f1c8ebd"
-
-[[files]]
-file = "config/lootgames/games/game_of_light.cfg"
-hash = "12143e919ed6814ad64ed7d73407d71c761ceaf704cd06b417b6dda383e90267"
-
-[[files]]
-file = "config/lootgames/games/sudoku.cfg"
-hash = "e30e22fb07f7910677142ce3f0e46782b2200438130262f60b6d2bf382fa49f0"
-
-[[files]]
-file = "config/structurelib.cfg"
-hash = "f71f815c67c962233783764690eb056512f1ade2a11a271b0f6c384f7685bc51"
-
-[[files]]
 file = "mods/better-foliage.pw.toml"
 hash = "e5b8d5f149ca6352dfc3ab1dc2c6732295d15ec821609f371ccc785e5282de24"
 metafile = true
@@ -60,12 +32,17 @@ metafile = true
 
 [[files]]
 file = "mods/myctmlib.pw.toml"
-hash = "d89b5102e30fcf1049fbd0fe4e7db8fcd15efb2f71630072ad933dcc5fe1f5a6"
+hash = "96d549d6a0fe0baf7736563caf4468afebbd89ac3f56d3daac96f53d1a131990"
 metafile = true
 
 [[files]]
 file = "mods/offscreen.pw.toml"
 hash = "cb775f288f7f073102883d3320feea0569bac22a6b4bd74970bb2a6d465fdac8"
+metafile = true
+
+[[files]]
+file = "mods/photonics-nh.pw.toml"
+hash = "58d53ea5f982d8cd1da007be1af7fbc57d3543c9369976579bf4133cfd27469d"
 metafile = true
 
 [[files]]
@@ -76,6 +53,26 @@ metafile = true
 [[files]]
 file = "mods/sound-physics.pw.toml"
 hash = "6c6409ec8c0268a0a7a7924176db8da9a2e4bd8f1ca1b59259cb4e0d541538f1"
+metafile = true
+
+[[files]]
+file = "resourcepacks/kura-better-coils.pw.toml"
+hash = "6408bb2582bac7410209969bfe79d2c8ef00911dc8728e23acd9111bbd655ccd"
+metafile = true
+
+[[files]]
+file = "resourcepacks/kura-neon-extras.pw.toml"
+hash = "c8c76540cd2e6a918c161aa54918191e2d330dcee35ce1b1a962d317c5343e5d"
+metafile = true
+
+[[files]]
+file = "resourcepacks/kura-neon.pw.toml"
+hash = "9efd4e480fed3a086f1b21373ee75f25ea49aea49a4032e816bc50898462bfcf"
+metafile = true
+
+[[files]]
+file = "resourcepacks/kura-reflections.pw.toml"
+hash = "fb92d987a0965abf102ed1be9153b99a7bc1ecc4314e8f0ac52671ff6d65ba55"
 metafile = true
 
 [[files]]
@@ -99,14 +96,11 @@ hash = "a8633c4db373e0dd0273ac4b3cff16ebbdc3c29feedc6664185aae59d3f93974"
 metafile = true
 
 [[files]]
-file = "serverutilities/server/ranks.txt"
-hash = "a979d5bbe31c68e66b89a802055750fb3f910f07c8d81ae8f0e11b0e73664cb8"
+file = "shaderpacks/eclipse.pw.toml"
+hash = "e4b37d21f2cdaf805fa40b010e7e464be4bbb48b062670a8305efa48a952acaa"
+metafile = true
 
 [[files]]
-file = "serverutilities/serverutilities.cfg"
-hash = "091d314f504d1b7d43b9042abd0112e2bbced652d3d57c69323a3971c1edacb8"
-
-[[files]]
-file = "shaderpacks/complementary-reimagined.pw.toml"
-hash = "77138abb53ea02c97f6e680c10cb8e7565cf207d0f3411e6e5507d5e9eda91a3"
+file = "shaderpacks/photon.pw.toml"
+hash = "4129ba5e50d339870f686beefbe3f6dfbbb1ba5a56a79d2a4939c2542b1a5588"
 metafile = true

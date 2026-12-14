@@ -1,0 +1,8 @@
+name = "Kura Neon Extras GTNH"
+filename = "KuraNeonExtrasGTNH-V1.1.zip"
+side = "client"
+
+[download]
+url = "https://raw.githubusercontent.com/KuramA-777/GTNH-2.9.X-Shader-Edits-and-PBR-Packs/61984f5947fb4c5b735bd588d5ea44da1eb326da/KuraNeonExtrasGTNH-V1.1.zip"
+hash-format = "sha256"
+hash = "cf99b0461065f51a04b42c0137d459cf25f850d2876b26ae5683185d9d903e17"
