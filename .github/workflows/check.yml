@@ -20,14 +20,19 @@ jobs:
       - name: Every download link works
         run: |
           python3 - <<'EOF'
-          import glob, tomllib, urllib.request, sys
+          import glob, time, tomllib, urllib.request, sys
           bad = 0
           for p in sorted(glob.glob("*/*.pw.toml")):
               url = tomllib.load(open(p, "rb"))["download"]["url"]
-              try:
-                  urllib.request.urlopen(urllib.request.Request(url, method="HEAD", headers={"User-Agent": "pack-check"}), timeout=60)
-                  print("ok  ", p)
-              except Exception as e:
-                  print("FAIL", p, url, e); bad += 1
+              for attempt in range(4):  # CDNs (Modrinth especially) sometimes return a one-off 5xx
+                  try:
+                      urllib.request.urlopen(urllib.request.Request(url, method="HEAD", headers={"User-Agent": "pack-check"}), timeout=60)
+                      print("ok  ", p)
+                      break
+                  except Exception as e:
+                      err = e
+                      time.sleep(10 * (attempt + 1))
+              else:
+                  print("FAIL", p, url, err); bad += 1
           sys.exit(bad)
           EOF
