@@ -3,7 +3,7 @@
 A [packwiz](https://packwiz.infra.link/) pack of **custom** client-side files for **GT New Horizons 2.9.3**:
 mods, resource packs and shaders that aren't part of GTNH itself. It's layered on top of a normal
 GTNH instance. Prism Launcher syncs it on every launch, and GitHub opens a PR when anything has an update.
-Files that GTNH ships, and your configs, are never touched.
+Files that GTNH ships are never replaced. Your config tweaks are applied as single-line overrides (see below).
 
 This repo only stores **links and checksums** to official downloads (Modrinth / GitHub),
 never the files themselves.
@@ -39,21 +39,32 @@ shader packs into `shaderpacks/` at startup.
 
 **Not managed:**
 - **Part of GTNH 2.9.3:** TaskNH, JourneyMap, Angelica, and GTNH's own resource packs.
-- **Configs:** the server keeps its gameplay configs in its own repo.
 - **No official source found yet:** AE2 Dark Mode, BetterClick and mat_zen. They stay in the instance as they are.
+
+## Config tweaks
+
+[`gtnh-overrides/config-overrides.txt`](gtnh-overrides/config-overrides.txt) lists **only the config lines you changed**
+(pollution off, ServerUtilities homes/claims, borderless window, and others). After each sync,
+`apply_overrides.py` sets just those keys in the instance's current config files. Everything else stays as
+your GTNH version ships it, so a GTNH update never undoes a tweak and a tweak never undoes a GTNH change.
+If GTNH renames or removes a key, it's reported as a `WARNING` and skipped.
+
+The server repo has an identical copy of this file. Keep the two the same. Sections marked `client` only apply here.
+Needs Python 3 (`py` or `python`) on the PC.
 
 ## Set up Prism Launcher (once per instance)
 
-1. Download `packwiz-installer-bootstrap.jar` from
-   [packwiz-installer-bootstrap releases](https://github.com/packwiz/packwiz-installer-bootstrap/releases)
-   and put it in the instance's `.minecraft` folder.
+1. Put these two files in the instance's `.minecraft` folder:
+   - `packwiz-installer-bootstrap.jar` from
+     [packwiz-installer-bootstrap releases](https://github.com/packwiz/packwiz-installer-bootstrap/releases)
+   - [`prelaunch.cmd`](prelaunch.cmd) from this repo
 2. Edit the instance, then go to **Settings → Custom commands** and tick the box. Set **Pre-launch command** to:
 
    ```
-   "$INST_JAVA" -jar packwiz-installer-bootstrap.jar https://raw.githubusercontent.com/trannchris/gtnh-client-pack/main/pack.toml
+   cmd /c prelaunch.cmd
    ```
 
-3. Launch. A small window downloads anything new or changed before the game starts.
+3. Launch. A small window downloads anything new or changed, the config overrides are applied, and then the game starts.
 
 ## Updating
 

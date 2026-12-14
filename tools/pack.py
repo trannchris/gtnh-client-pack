@@ -25,7 +25,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 # Never part of the pack (also listed in .packwizignore for the packwiz CLI)
 IGNORE_DIRS = {".git", ".github", "tools"}
 IGNORE_FILES = {"pack.toml", "index.toml", "github-sources.toml", "README.md",
-                "LICENSE", ".packwizignore", ".gitattributes", ".gitignore"}
+                "LICENSE", "prelaunch.cmd", ".packwizignore", ".gitattributes", ".gitignore"}
 UA = {"User-Agent": "gtnh-client-pack-updater"}
 MC_VERSION = "1.7.10"
 

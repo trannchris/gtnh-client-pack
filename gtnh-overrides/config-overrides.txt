@@ -1,0 +1,83 @@
+# Config tweaks: only the lines changed from GTNH's defaults.
+#
+# Applied on top of whatever config files the current GTNH version ships:
+#   server: every start (PRE_START_SCRIPT, after GTNH install/upgrade, before launch)
+#   client: every Prism launch (gtnh-prelaunch.cmd in the client pack)
+# Everything not listed here stays as GTNH ships it. Format: see tools/apply_overrides.py.
+# Keep this file identical in both repos (gtnh-server-and-discord-manager and gtnh-client-pack).
+#
+# Source: GTNH Tweaks (gtnh-tweaks.ctry.dev), selections in gtnh-tweaks.txt
+
+# Tweak: pollution
+[config/GregTech/Pollution.cfg]
+pollution/Activate Pollution = false
+
+# Tweak: dirtGravelOreGen (affects newly generated chunks only)
+[config/GregTech/WorldGeneration.cfg]
+general/generateUndergroundDirtGen = false
+general/generateUndergroundGravelGen = false
+
+# Tweak: forestryButterflies
+[config/forestry/common.cfg]
+mobs/disable.butterfly = true
+
+# Tweak: bloodMoonDisableRedLight
+[config/RandomThings.cfg]
+settings/BloodMoonRedLight = false
+
+# Tweak: structureAutoPlace (server settings override client ones)
+[config/structurelib.cfg]
+common/hologram/autoPlaceBudget = 200
+common/hologram/autoPlaceInterval = 1
+
+# Tweak: lootGames (0 = never generate this game)
+[config/lootgames/games/game_of_light.cfg]
+game_of_light/weight = 0
+
+[config/lootgames/games/sudoku.cfg]
+sudoku/weight = 0
+
+# Tweaks: serverAutoShutdown, claimChunks, tpCmds, playerSleepPercentage
+# (backupTimer / backupsToKeep were left at GTNH's defaults: 30m, keep 12)
+[serverutilities/serverutilities.cfg]
+auto_shutdown/enabled = true
+auto_shutdown/times = <04:00, 16:00>
+ranks/enabled = true
+world/chunk_claiming = true
+world/enable_explosions = DEFAULT
+world/enable_pvp = DEFAULT
+world/player_sleeping_percentage = 1
+commands/back = true
+commands/home = true
+commands/spawn = true
+commands/tpa = true
+commands/warp = true
+
+# Tweaks: claimChunks, tpCmds (applied to every rank)
+[serverutilities/server/ranks.txt]
+*/serverutilities.claims.max_chunks = 1000
+*/serverutilities.chunkloader.max_chunks = 1000
+*/serverutilities.homes.max = 10
+*/serverutilities.homes.warmup = 3s
+*/serverutilities.homes.cooldown = 1s
+*/serverutilities.homes.cross_dim = true
+*/serverutilities.back.warmup = 3s
+*/serverutilities.back.cooldown = 180s
+*/serverutilities.back.back = true
+*/serverutilities.back.home = true
+*/serverutilities.back.spawn = true
+*/serverutilities.back.tpa = true
+*/serverutilities.back.warp = true
+*/serverutilities.spawn.warmup = 3s
+*/serverutilities.spawn.cooldown = 1s
+*/serverutilities.spawn.cross_dim = true
+*/serverutilities.tpa.warmup = 3s
+*/serverutilities.tpa.cooldown = 1s
+*/serverutilities.tpa.cross_dim = true
+*/serverutilities.warps.warmup = 3s
+*/serverutilities.warps.cooldown = 1s
+*/serverutilities.warps.cross_dim = true
+
+# Tweak: borderless (client window setting)
+[config/lwjgl3ify.cfg] client
+window/borderless = true
