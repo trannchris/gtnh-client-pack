@@ -64,6 +64,16 @@ If GTNH renames or removes a key, it's reported as a `WARNING` and skipped.
 This is the **only copy**: the server downloads it from this repo on every start too. Sections marked `client` only apply on the PC.
 Needs Python 3 (`py` or `python`) on the PC.
 
+**What's changed from GTNH's defaults** (details in the file):
+
+| Change | Setting |
+|:--|:--|
+| Less annoying | Pollution off, no underground dirt or gravel, no butterflies, no red blood moon light, Game of Light and Sudoku never generate |
+| Travel and building | Travel anchors 2048 blocks with 0.5 s cooldown, elevators through any blocks with range 40, fast structure auto-place, FindIt radius 64 |
+| ServerUtilities | Ranks, chunk claiming (2000 claimed, 2000 loaded), `/home` `/back` `/spawn` `/tpa` `/warp`, 1% sleep, auto-shutdown at 04:00 and 16:00, named backups never auto-deleted |
+| New worlds | Biomes 1.7x larger in `RWG2_CONTINENTS` worlds, which GTNH selects by default. Don't change it on an existing world |
+| Client only | Borderless window, resource pack order, shader |
+
 ## Resource pack order and shader
 
 The same file also keeps your **resource pack order** (`options.txt`) and **shader** (`config/shaders.properties`).

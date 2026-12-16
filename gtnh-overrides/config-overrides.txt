@@ -47,6 +47,8 @@ world/chunk_claiming = true
 world/enable_explosions = DEFAULT
 world/enable_pvp = DEFAULT
 world/player_sleeping_percentage = 1
+# Never auto-delete backups you name yourself (/backup start <name>)
+backups/delete_custom_name_backups = false
 commands/back = true
 commands/home = true
 commands/spawn = true
@@ -55,8 +57,8 @@ commands/warp = true
 
 # Tweaks: claimChunks, tpCmds (applied to every rank)
 [serverutilities/server/ranks.txt]
-*/serverutilities.claims.max_chunks = 1000
-*/serverutilities.chunkloader.max_chunks = 1000
+*/serverutilities.claims.max_chunks = 2000
+*/serverutilities.chunkloader.max_chunks = 2000
 */serverutilities.homes.max = 10
 */serverutilities.homes.warmup = 3s
 */serverutilities.homes.cooldown = 1s
@@ -77,6 +79,25 @@ commands/warp = true
 */serverutilities.warps.warmup = 3s
 */serverutilities.warps.cooldown = 1s
 */serverutilities.warps.cross_dim = true
+
+# Travel anchors: 2048 blocks (default 512), 0.5 s cooldown (default 40 ticks = 2 s)
+[config/enderio/EnderIO.cfg]
+anchor settings/travelAnchorMaxDistance = 2048
+anchor settings/travelAnchorCooldown = 10
+
+# Elevators: pass through any number of blocks (default 4), range 40 (default 20)
+[config/OpenBlocks.cfg]
+dropblock/ignoreAllBlocks = true
+dropblock/searchDistance = 40
+
+# FindIt: search chests within 64 blocks (default 16). Lower it if searching lags in a big base
+[config/findit.cfg]
+general/SearchRadius = 64
+
+# Biomes 1.7x larger, only in RWG2_CONTINENTS worlds (the server's world type, set in its compose.yaml).
+# DON'T change this once a world exists: it causes borders between old and new chunks
+[config/rwg2.cfg]
+continental rwg/Biome Size Multiplier = 1.7
 
 # Tweak: borderless (client window setting)
 [config/lwjgl3ify.cfg] client
