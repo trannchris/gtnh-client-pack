@@ -99,6 +99,11 @@ general/SearchRadius = 64
 [config/rwg2.cfg]
 continental rwg/Biome Size Multiplier = 1.7
 
+# Distant Horizons on the server: 2 threads (it picked 8), so building far terrain leaves more CPU for the game.
+# Far terrain fills in more slowly. Raise it if the server has CPU to spare
+[config/DistantHorizons.toml] server
+common.multiThreading/numberOfThreads = 2
+
 # Tweak: borderless (client window setting)
 [config/lwjgl3ify.cfg] client
 window/borderless = true

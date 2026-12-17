@@ -31,10 +31,13 @@ Overrides file format:
     [config/shaders.properties] client         # key=value files
     shaderPack = Eclipse-Shader KuraEdit*.zip
 
+    [config/DistantHorizons.toml] server       # section/key, the value written as in the file
+    common.multiThreading/numberOfThreads = 2
+
 Pack names may use * and ?. They're matched against resourcepacks/ or shaderpacks/, so a pack keeps
 its place after an update renames its file. A pattern with no matching file is left out with a warning.
 
-Missing keys in .cfg files are reported and skipped. A renamed or removed key never gets
+Missing keys in .cfg and .toml files are reported and skipped. A renamed or removed key never gets
 written back by accident. Missing keys in ranks.txt, options.txt and .properties files are added. This script never fails, so it never blocks the server from starting.
 """
 import fnmatch
@@ -246,8 +249,35 @@ def apply_kv(lines, overrides, rel, sep, game_dir):
     return changed
 
 
+# ── .toml (single-line values) ───────────────────────────────────────────────
+def apply_toml(lines, overrides, rel):
+    changed = 0
+    for cats, key, value, n in overrides:
+        section, matches = "", []
+        for i, line in enumerate(lines):
+            if m := re.match(r"^\s*\[([^\[\]]+)\]\s*$", line):
+                section = m.group(1).strip()
+            elif (m := re.match(r"^(\s*)([\w.-]+)\s*=", line)) and m.group(2) == key \
+                    and (not cats or section == "/".join(cats)):
+                matches.append((i, m.group(1)))
+        where = "/".join(cats + [key])
+        if len(matches) != 1:
+            why = "is ambiguous, add its section" if matches else "not found (renamed or removed in this version?)"
+            warn(f"{rel}: '{where}' {why}. Skipped.")
+            continue
+        i, indent = matches[0]
+        eol = "\r\n" if lines[i].endswith("\r\n") else "\n"
+        new = f"{indent}{key} = {value}{eol}"
+        if lines[i] != new:
+            lines[i] = new
+            changed += 1
+    return changed
+
+
 def apply_file(lines, overrides, rel, game_dir):
     name = os.path.basename(rel)
+    if name.endswith(".toml"):
+        return apply_toml(lines, overrides, rel)
     if name == "ranks.txt":
         return apply_ranks(lines, overrides, rel)
     if name.endswith(".properties"):

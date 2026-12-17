@@ -2,11 +2,11 @@ hash-format = "sha256"
 
 [[files]]
 file = "gtnh-overrides/apply_overrides.py"
-hash = "a105b3b1feadd85f86a2c92efe0a037f91c3ca783a119cb7aa06ebe52c103d3e"
+hash = "19da374caff17ee58b4b15dfb326ca7b8a48d5e003ca1efbeed3a77939245f78"
 
 [[files]]
 file = "gtnh-overrides/config-overrides.txt"
-hash = "fac8f4eccff51fc9c2c84866f574094c237509d01a4d1c15c5dc8a7a7480eeb1"
+hash = "fc31b8d13ad7c6f636a0085e631510ebdaff12a0c6794d6bde8ea17bda75e273"
 
 [[files]]
 file = "mods/better-foliage.pw.toml"
