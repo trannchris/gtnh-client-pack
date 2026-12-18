@@ -73,7 +73,7 @@ Needs Python 3 (`py` or `python`) on the PC.
 | ServerUtilities | Ranks, chunk claiming (2000 claimed, 2000 loaded), `/home` `/back` `/spawn` `/tpa` `/warp`, 1% sleep, auto-shutdown at 04:00 and 16:00, named backups never auto-deleted |
 | New worlds | Biomes 1.7x larger in `RWG2_CONTINENTS` worlds, which GTNH selects by default. Don't change it on an existing world |
 | Server only | Distant Horizons limited to 2 threads |
-| Client only | Borderless window, resource pack order, shader |
+| Client only | Borderless window, resource pack order, shader, Distant Horizons view distance 128 chunks with 4 threads and its SSAO off |
 
 ## Resource pack order and shader
 

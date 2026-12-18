@@ -104,6 +104,13 @@ continental rwg/Biome Size Multiplier = 1.7
 [config/DistantHorizons.toml] server
 common.multiThreading/numberOfThreads = 2
 
+# Distant Horizons in your game: far terrain to 128 chunks (was 256: the shader lights all of it every frame),
+# 4 threads (was 8, shared with the game), its own SSAO off (the shader does its own shading)
+[config/DistantHorizons.toml] client
+client.advanced.graphics.quality/lodChunkRenderDistanceRadius = 128
+common.multiThreading/numberOfThreads = 4
+client.advanced.graphics/enableSsao = false
+
 # Tweak: borderless (client window setting)
 [config/lwjgl3ify.cfg] client
 window/borderless = true
