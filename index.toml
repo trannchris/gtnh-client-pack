@@ -6,7 +6,7 @@ hash = "19da374caff17ee58b4b15dfb326ca7b8a48d5e003ca1efbeed3a77939245f78"
 
 [[files]]
 file = "gtnh-overrides/config-overrides.txt"
-hash = "983898e44b06659181836351dfdf0783709f1b520a04fb203236a34f43d40a86"
+hash = "2c9218db2a53b32985bd81ee14c34dcc8d5587ab04d5f76e0d31505440b84ed9"
 
 [[files]]
 file = "mods/better-foliage.pw.toml"
