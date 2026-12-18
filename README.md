@@ -82,7 +82,7 @@ They're set on every launch, so a new instance or a pack update never loses them
 
 ```
 [options.txt] client
-resourcePacks = ["BetterClick.zip", ..., "Modernity-29x-*.zip", "Jtweaks*.zip", ..., "KuraBetterCoilsGTNH-V*.zip"]
+resourcePacks = ["BetterClick.zip", ..., "Modernity-29x-*.zip", "Jtweaks*.zip", ..., "KuraNeonGTNH-V*.zip"]
 
 [config/shaders.properties] client
 enableShaders = true
