@@ -1,13 +1,13 @@
 name = "Shadow UI (Modernity)"
-filename = "Shadow.UI.v5.52-Modernity.version.zip"
+filename = "Shadow.UI.v5.53-Modernity.version.zip"
 side = "client"
 
 [download]
-url = "https://cdn.modrinth.com/data/OFx9JGCC/versions/UzCcmxE2/Shadow.UI.v5.52-Modernity.version.zip"
+url = "https://cdn.modrinth.com/data/OFx9JGCC/versions/8OuMGJXs/Shadow.UI.v5.53-Modernity.version.zip"
 hash-format = "sha512"
-hash = "d30f67d6c45eb315408df31193a5048136d9378b448c98e717e49984efc07ee13f009232a10b2d88142abee96e1a0179773e6a019dbed6351d3419edfa257f38"
+hash = "6fbea3f328a2a69f8ac5c26f133d2d6d514c4cf5c297174df81eb7274854241aa442aa8c8c2dc589384b042db60c295c8c78549d09b18b3afc63d9938496d311"
 
 [update]
 [update.modrinth]
 mod-id = "OFx9JGCC"
-version = "UzCcmxE2"
+version = "8OuMGJXs"
