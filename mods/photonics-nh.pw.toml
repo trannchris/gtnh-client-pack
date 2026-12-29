@@ -1,8 +1,8 @@
 name = "Photonics NH (alpha)"
-filename = "photonicsgtnh-0.1.0.jar"
+filename = "photonicsgtnh-0.2.1.jar"
 side = "client"
 
 [download]
-url = "https://github.com/Summxx/PhotonicsNH/releases/download/v0.1.0/photonicsgtnh-0.1.0.jar"
+url = "https://github.com/Summxx/PhotonicsNH/releases/download/v0.2.1/photonicsgtnh-0.2.1.jar"
 hash-format = "sha256"
-hash = "90808f80044dbac5402f6fb785fc1369b00cbb88718283c6a2bcf8653059b4f1"
+hash = "326c4dd6c58cf676ce8add535bc0484902a2a28493c7ab11a7fab32362ad7923"

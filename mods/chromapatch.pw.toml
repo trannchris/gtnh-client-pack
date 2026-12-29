@@ -1,8 +1,8 @@
 name = "ChromaPatch"
-filename = "chromapatch-1.1.0-forge1710-1.7.10.jar"
+filename = "chromapatch-1.2.2-forge1710-1.7.10.jar"
 side = "client"
 
 [download]
-url = "https://github.com/Summxx/ChromaPatch/releases/download/v1.1.0/chromapatch-1.1.0-forge1710-1.7.10.jar"
+url = "https://github.com/Summxx/ChromaPatch/releases/download/v1.2.2/chromapatch-1.2.2-forge1710-1.7.10.jar"
 hash-format = "sha256"
-hash = "bce961690f9dcbd30afb31fe957a1ee2f1b8564b459c77a2fd920cc77896f135"
+hash = "1bf02ab6434dc516f9daed3dd90ade2497210227cea4d3455f2c7069d5962d4d"

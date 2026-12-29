@@ -1,13 +1,13 @@
 name = "Better Foliage Legacy Edition"
-filename = "BetterFoliage-LegacyEdition-2.0.1.jar"
+filename = "BetterFoliage-LegacyEdition-2.2.0.jar"
 side = "client"
 
 [download]
-url = "https://cdn.modrinth.com/data/LTnjq8jP/versions/q1ZbtEOv/BetterFoliage-LegacyEdition-2.0.1.jar"
+url = "https://cdn.modrinth.com/data/LTnjq8jP/versions/y8f0Q46V/BetterFoliage-LegacyEdition-2.2.0.jar"
 hash-format = "sha512"
-hash = "f4fdced8526eb65f0ec7ed2d3ad7c514e6fa447028cfd131107ea9e3774704d2c4f57ed698c6a4b59b923293af20fe1413182a02a004bd1fa2fc76c07a2a11e3"
+hash = "f70a82d77d4ea1db9084cfa55b71fb14900c44d826227ad31d9b07f3d3951ae6aaa3021eeacf64c2d70d34aa5b546955426b38df0e59dfa69f24679ff8e1142d"
 
 [update]
 [update.modrinth]
 mod-id = "LTnjq8jP"
-version = "q1ZbtEOv"
+version = "y8f0Q46V"

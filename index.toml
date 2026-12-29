@@ -10,12 +10,12 @@ hash = "0ba6d4e60a29edc5aafac7921514a1b846ba69ecd89b2f937c2c0fb0cf0de5a8"
 
 [[files]]
 file = "mods/better-foliage.pw.toml"
-hash = "e5b8d5f149ca6352dfc3ab1dc2c6732295d15ec821609f371ccc785e5282de24"
+hash = "1109e352e496f06b41239672eb7ca54dc89b21447505a4b4b7ff0b4449357c5c"
 metafile = true
 
 [[files]]
 file = "mods/chromapatch.pw.toml"
-hash = "884b1c67a827a1cd820ae9ff23ce81a4c23a413a90df25934360887e5e20edc5"
+hash = "1269830bc92bf9d556a93d276d689e792dbe60eed56aef3ce5b5a002c6f9f574"
 metafile = true
 
 [[files]]
@@ -45,17 +45,17 @@ metafile = true
 
 [[files]]
 file = "mods/offscreen.pw.toml"
-hash = "cb775f288f7f073102883d3320feea0569bac22a6b4bd74970bb2a6d465fdac8"
+hash = "6f9f4a5693f83cc9598d57b4a55ddecc6c7c1289bf511f4c2acc6ac4ae11a058"
 metafile = true
 
 [[files]]
 file = "mods/photonics-nh.pw.toml"
-hash = "58d53ea5f982d8cd1da007be1af7fbc57d3543c9369976579bf4133cfd27469d"
+hash = "b78848f1b5643e6b2b8a1dd423207923ddbcf0d214aa3f339952c760a319ed47"
 metafile = true
 
 [[files]]
 file = "mods/plannh.pw.toml"
-hash = "125e11dcd5157839793114ce36ecb970afba62434d4fe6e4095b4f66f5b63365"
+hash = "3fb161c12a3988824f9adce674877c405c5c82dfbbfc23da682daefae44aaae9"
 metafile = true
 
 [[files]]
@@ -105,12 +105,12 @@ metafile = true
 
 [[files]]
 file = "resourcepacks/modernity-productive-bees.pw.toml"
-hash = "5ba33bd23cd43d11f39d5b58c65fb4a4a29a18d46116a40dd8add40e13d46f60"
+hash = "395429ec0b6e3955b84bba30bfd55fc96fe5287f33a6dd91ebba5ecc0b73ff58"
 metafile = true
 
 [[files]]
 file = "resourcepacks/modernity.pw.toml"
-hash = "bbfea3eac9a3c84ac3a73c4418a99656bfcd9e9746e96640d8acc462f5a88191"
+hash = "74c2a1231db225c615ed88a50876e32880b1af629e73e8129370ef144fbd89bb"
 metafile = true
 
 [[files]]
@@ -120,7 +120,7 @@ metafile = true
 
 [[files]]
 file = "resourcepacks/shadow-ui.pw.toml"
-hash = "a8633c4db373e0dd0273ac4b3cff16ebbdc3c29feedc6664185aae59d3f93974"
+hash = "e343369ab5e0f4c77a65896da5de34b2aedb2fd54414c358b85ce9c27f4e049d"
 metafile = true
 
 [[files]]

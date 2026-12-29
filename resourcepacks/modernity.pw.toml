@@ -1,8 +1,8 @@
 name = "Modernity GTNH"
-filename = "Modernity-29x-6305996.zip"
+filename = "Modernity-29x-65a0d0e.zip"
 side = "client"
 
 [download]
-url = "https://github.com/ModernityGTNH/Modernity-GTNH/releases/download/weekly-29x-2026-12-14/Modernity-29x-6305996.zip"
+url = "https://github.com/ModernityGTNH/Modernity-GTNH/releases/download/weekly-29x-2026-12-28/Modernity-29x-65a0d0e.zip"
 hash-format = "sha256"
-hash = "5dc86a776140c978c4eb7731245b73dc47d76ad78810b9f3bc3f8bc5faad26be"
+hash = "9f40728c3cf9c7184648f3f7dd281a8e1e2231877362c72391cbc86faa8905f5"
